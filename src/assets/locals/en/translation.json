@@ -16,9 +16,13 @@
     "profile": "Profile"
   },
   "home": {
-    "pageTitle": "Home | Al Dandashi Educational Foundation",
+    "pageTitle": "Home",
     "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
     "title": "All your services in one place"
   },
-  "common": { "loading": "Loading..." }
+  "common": { 
+    "loading": "Loading...",
+    "siteName": "Al Dandashi Educational Foundation",
+    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+  }
 }
