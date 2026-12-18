@@ -1,0 +1,24 @@
+{
+  "topBar": {
+    "switchLanguage": "العربية"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "myRequests": "My requests",
+    "about": "About",
+    "login": "Log in",
+    "register": "Create account",
+    "notifications": "Notifications",
+    "logout": "Log out",
+    "brandAlt": "Al Dandashi Educational Foundation",
+    "mainNavigation": "Main navigation",
+    "profile": "Profile"
+  },
+  "home": {
+    "pageTitle": "Home | Al Dandashi Educational Foundation",
+    "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
+    "title": "All your services in one place"
+  },
+  "common": { "loading": "Loading..." }
+}

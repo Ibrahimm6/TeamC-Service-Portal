@@ -1,0 +1,25 @@
+{
+  "topBar": {
+    "switchLanguage": "English"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "services": "الخدمات",
+    "myRequests": "طلباتي",
+    "about": "عن المؤسسة",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "notifications": "الإشعارات",
+    "logout": "تسجيل الخروج",
+    "brandAlt": "مؤسسة الدندشي التعليمية",
+    "mainNavigation": "القائمة الرئيسية",
+    "profile": "الملف الشخصي"
+  },
+  "home": {
+    "pageTitle": "الرئيسية | مؤسسة الدندشي التعليمية",
+    "pageDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية",
+    "title": "خدماتك في مكان واحد"
+  },
+
+  "common": { "loading": "جاري التحميل..." }
+}
