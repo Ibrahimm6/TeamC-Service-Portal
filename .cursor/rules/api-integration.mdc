@@ -1,0 +1,79 @@
+---
+description: How to call the backend API using the existing services (http.service + environment endpoints).
+globs: src/services/**,src/environment.*,src/store/**,.env.example
+alwaysApply: false
+---
+
+# API Calls
+
+Never use `axios` or `fetch` directly. Always use the helpers in `src/services/http.service`:
+`GET`, `POST`, `PUT`, `PATCH`, `DELETE`.
+
+## What the Helpers Do for You
+
+- Add the API base URL in front of your path.
+- Add the login token (from cookies) automatically.
+- **Show an error toast automatically** if the request fails.
+- Send the user to the login page on a 401 error, and to home on a 403 error.
+- **Never throw errors.** They always return `{ status, data }`. On failure, `status` is empty.
+
+So:
+
+- No `try/catch` around API calls.
+- No extra error toast when the request fails. It's already shown.
+- Just check `response.status`.
+
+## Adding a New API Call (3 steps)
+
+**1. Add the endpoint name in `src/environment`** (no `/` at the start):
+
+```js
+// API ENDPOINTS
+users: "users",
+products: "products",
+```
+
+**2. Create the service file** `src/services/products/products.service.js`:
+
+```js
+import environment from "../../environment";
+import { GET, POST } from "../http.service";
+
+export const getProducts = () => GET(environment.products);
+
+export const getProduct = (id) => GET(`${environment.products}/${id}`);
+
+export const createProduct = (body) => POST(environment.products, body);
+```
+
+**3. Use it in your page:**
+
+```js
+const response = await getProducts();
+if (response.status === 200) {
+  setProducts(response.data);
+}
+```
+
+(`products` is only an example. Use real endpoints that the backend gives you.)
+
+## Rules
+
+- **Never make up endpoints or response fields.** Ask if you don't know them.
+- One folder per API area: `services/<area>/<area>.service.js`, like `services/auth/auth.service`.
+- Put user input in URLs with `encodeURIComponent(value)`, like the `login` service does.
+- Show loading while waiting. In forms, use `formik.isSubmitting` and disable the submit button.
+- Use `successToaster` for success messages.
+- If many pages need the same data, load it once in a Redux slice (see `store/settings/settingsSlice`).
+
+## Login Data
+
+- Token: saved in a cookie with `setCookie(environment.TOKEN_KEY, token)` from `helpers/cookies`.
+- User info: saved with `setLocalStorage(environment.USER_KEY, user)`.
+- Logout: call `logout()` from `services/auth/auth.service`.
+
+## Settings and Safety
+
+- Settings come from `.env` (names start with `VITE_`) and are read only in `src/environment`.
+- `.env` values are visible in the browser. **Never put passwords or secret keys there.**
+- Never `console.log` tokens or passwords.

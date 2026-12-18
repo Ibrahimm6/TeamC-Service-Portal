@@ -1,0 +1,45 @@
+---
+description: What this project is, which libraries it uses, and where things live. Read this first.
+alwaysApply: true
+---
+
+# Project Overview
+
+A React app built with **Vite**. It supports **Arabic (default)** and **English**.
+
+## Main Libraries
+
+- **React** for the UI
+- **react-router-dom** for pages and links
+- **Redux Toolkit** for data shared across the whole app
+- **axios** for API calls (used only through `src/services/http.service.js|ts`)
+- **Formik + Yup** for forms and validation
+- **styled-components** for styling
+- **i18next** for translations (Arabic / English)
+- **react-toastify** for success and error messages
+
+Don't add new libraries without asking first.
+
+## Where Things Live (`src/`)
+
+| Folder               | What goes there                                                    |
+| -------------------- | ------------------------------------------------------------------ |
+| `pages/`             | One folder per page, e.g. `pages/home/index.tsx`                   |
+| `component/`         | Shared components (the folder is named `component`, without the s) |
+| `component/common/`  | Small reusable pieces: buttons, inputs                             |
+| `routes/`            | The list of pages and `pathConstants` (all URLs)                   |
+| `services/`          | All API calls                                                      |
+| `store/`             | Redux store and slices                                             |
+| `hooks/`             | Custom hooks                                                       |
+| `helpers/`           | Small helper functions (cookies, localStorage, toasts)             |
+| `constants/`         | Fixed values (breakpoints, input types)                            |
+| `validations/`       | Yup form schemas                                                   |
+| `assets/locals/`     | Translation files: `en/translation.json` and `ar/translation.json` |
+| `assets/styles/`     | Global CSS and colors                                              |
+| `environment.js\|ts` | App settings: API URL, endpoint names, storage keys                |
+
+## Before You Change Anything
+
+1. Find a similar file in the project and copy its style.
+2. Check `component/common/` and `helpers/` first. What you need may already exist.
+3. Keep your change small and limited to the task.

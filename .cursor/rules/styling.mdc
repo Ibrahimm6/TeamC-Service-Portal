@@ -1,0 +1,78 @@
+---
+description: Simple styling rules using styled-components, the global color variables, and Arabic/English (RTL/LTR) support.
+globs: src/**/styles.*,src/assets/styles/**/*.css,src/constants/breakpoints.*
+alwaysApply: false
+---
+
+# Styling
+
+We use **styled-components**. Don't add Tailwind, Sass, or other styling libraries.
+
+## Where Styles Go
+
+Each component has a `styles.js` file beside it:
+
+```js
+import styled from "styled-components";
+
+export const Card = styled.div`
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+`;
+```
+
+Then use it: `import { Card } from "./styles";`
+
+## Use the Global Variables
+
+Colors and sizes are in `src/assets/styles/global.css`. Use them instead of typing values:
+
+- Colors: `var(--main-color)`, `var(--secondary-color)`, `var(--dark-color)`, `var(--muted-color)`, `var(--danger)`
+- Backgrounds: `var(--surface)`, `var(--page-bg)`
+- Font sizes: `var(--font-size-sm)`, `var(--font-size)`, `var(--font-size-lg)`
+- Rounded corners: `var(--radius)`
+
+❌ `color: #16a34a;`
+✅ `color: var(--main-color);`
+
+## Ready-Made Classes
+
+`global.css` already has classes like `.container`, `.page-section`, `.section-heading`, `.empty-state`, and `.error-message`. Use them before writing new CSS.
+
+## Arabic and English (RTL / LTR)
+
+Arabic is right-to-left, so **don't use left or right** in CSS. Use these instead:
+
+| ❌ Don't use         | ✅ Use                  |
+| -------------------- | ----------------------- |
+| `margin-left`        | `margin-inline-start`   |
+| `margin-right`       | `margin-inline-end`     |
+| `padding-left/right` | `padding-inline`        |
+| `left: 0`            | `inset-inline-start: 0` |
+| `text-align: left`   | `text-align: start`     |
+
+Always check your page in both Arabic and English.
+
+## Mobile and Desktop
+
+We design for **desktop first**, then fix smaller screens with `max-width`:
+
+```js
+import breakpoints from "../../constants/breakpoints";
+
+export const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  @media (max-width: ${breakpoints.md}) {
+    grid-template-columns: 1fr;
+  }
+`;
+```
+
+## Avoid
+
+- Inline styles (`style={{ ... }}`)
+- `!important`
+- Copy-pasting the same CSS in many places

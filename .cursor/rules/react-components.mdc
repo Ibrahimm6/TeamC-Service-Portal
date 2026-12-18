@@ -1,0 +1,66 @@
+---
+description: Simple rules for writing React components and pages in this project.
+globs: src/**/*.jsx,src/**/*.tsx
+alwaysApply: false
+---
+
+# React Components
+
+## How to Write a Component
+
+- One component per file, exported with `export default`.
+- Put it in its own folder: `component-name/index.jsx`, with its styles in `styles.js` beside it.
+- Use arrow functions, and take the props straight in the brackets:
+
+```jsx
+import { useTranslation } from "react-i18next";
+import { Card } from "./styles";
+
+const InfoCard = ({ title, children }) => {
+  const { t } = useTranslation();
+
+  return (
+    <Card>
+      <h3>{t(title)}</h3>
+      {children}
+    </Card>
+  );
+};
+
+export default InfoCard;
+```
+
+## Adding a New Page
+
+1. Create `src/pages/my-page/index.jsx`.
+2. Add its URL to `src/routes/pathConstants`.
+3. Add it to `src/routes/index` using `lazy(() => import(...))`.
+4. Wrap the page content in `<AppTemplate pageTitle="..." pageDescription="...">`.
+
+## Use What Already Exists
+
+- Buttons: `CustomBtn`
+- Form fields: `InputGroup`
+- Loading indicator: `MainLoader`
+- Toast messages: `successToaster` / `errorToaster` from `helpers/toasterConfiguration`
+- Links: use `PathConstants.HOME`, never type `"/"` by hand
+
+## Text and Translation
+
+- Never write visible text directly in JSX. Use `t("Key Name")`.
+- Add every new key to **both** `en/translation.json` and `ar/translation.json`.
+- `CustomBtn`, `InputGroup`, and `AppTemplate` already translate for you, so give them the key (`text="Sign In"`), not `t("Sign In")`.
+
+## Forms
+
+Copy the login page (`pages/auth/login`). It shows the pattern:
+`useFormik` → Yup schema from `src/validations` → list of fields → `<InputGroup />`.
+
+## Simple Good Habits
+
+- `useState` for data used by one component. Redux only for data used across the app.
+- Use `useEffect` only for side effects like loading data. Not for calculating values.
+- Lists need a unique `key` (an id). Don't use the array index.
+- Always handle three cases: **loading**, **empty**, and **error**.
+- Use real HTML tags: `<button>` for clicks, `<Link>` for navigation, `<label>` for inputs.
+- Keep it simple. Don't build something "for later".

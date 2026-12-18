@@ -1,0 +1,57 @@
+---
+description: Basic team rules for clean code, naming, safety, and git.
+alwaysApply: true
+---
+
+# Team Standards
+
+## Golden Rules
+
+1. **Only change what the task asks for.** Don't touch unrelated files.
+2. **Copy the style of existing code.** Look at a similar file first.
+3. **Reuse before you create.** Search the project before writing a new component or helper.
+4. **Keep it simple.** Simple code beats clever code.
+5. **Don't install packages** or change config files (`package.json`, `vite.config`, `eslint.config`) without asking.
+
+## Git Safety
+
+Never do these without asking first:
+
+- `git commit` or `git push`
+- Deleting files or folders
+- `git reset`, `git clean`, or anything that can lose work
+
+Never commit the `.env` file or passwords.
+
+## Naming
+
+| What                    | Style            | Example                           |
+| ----------------------- | ---------------- | --------------------------------- |
+| Folders                 | kebab-case       | `main-loader/`, `page-not-found/` |
+| Components              | PascalCase       | `CustomBtn`, `AppTemplate`        |
+| Functions and variables | camelCase        | `getProducts`, `isLoading`        |
+| Hooks                   | start with `use` | `useDocumentDirection`            |
+| Services                | `<area>.service` | `auth.service`                    |
+| Translation keys        | Readable English | `"Email Required"`                |
+
+Use clear names. `userList` is better than `data2`.
+
+## Code Style
+
+- Double quotes `"..."` and semicolons `;`.
+- Imports order: libraries first, then project files, then `./styles` last.
+- Small functions that do one thing.
+- Delete `console.log` and commented-out code before finishing.
+- Only add a comment when the code isn't clear on its own.
+
+## Safety
+
+- No passwords or secret keys in the code or in `.env`.
+- Never `console.log` tokens or passwords.
+
+## Before You Say "Done"
+
+1. Run `npm run lint` and fix the errors.
+2. Run `npm run build` and make sure it passes.
+3. Check the page in **Arabic and English**, and on **mobile and desktop**.
+4. Explain what you changed in a few simple sentences.
