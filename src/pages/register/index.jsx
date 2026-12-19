@@ -1,12 +1,15 @@
 import { useTranslation } from "react-i18next";
+import AppTemplate from "../../component/app-template";
 
 const RegisterPage = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="container page-section">
-      <h1>{t("nav.register")}</h1>
-    </section>
+    <AppTemplate pageTitle="nav.register">
+      <section className="container page-section">
+        <h1 className="section-heading">{t("nav.register")}</h1>
+      </section>
+    </AppTemplate>
   );
 };
 

@@ -1,6 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import PathConstants from "../../routes/pathConstants";
+import Footer from "../footer";
 import Header from "../header";
 import { MainContent, PageWrapper } from "./styles";
 
@@ -9,6 +11,7 @@ const AppTemplate = ({
   pageDescription,
   path,
   navbar = true,
+  footer = true,
   children,
 }) => {
   const { pathname } = useLocation();
@@ -19,10 +22,12 @@ const AppTemplate = ({
   const description = pageDescription
     ? t(pageDescription)
     : t("common.defaultDescription");
-  const rawCanonical = path || pathname || "/";
+  const rawCanonical = path || pathname || PathConstants.HOME;
   const canonicalUrl = rawCanonical.startsWith("http")
     ? rawCanonical
-    : `${window.location.origin}${rawCanonical}`;
+    : `${window.location.origin}${
+        rawCanonical.startsWith("/") ? rawCanonical : `/${rawCanonical}`
+      }`;
 
   return (
     <PageWrapper>
@@ -35,6 +40,7 @@ const AppTemplate = ({
 
       {navbar && <Header />}
       <MainContent>{children}</MainContent>
+      {footer && <Footer />}
     </PageWrapper>
   );
 };
