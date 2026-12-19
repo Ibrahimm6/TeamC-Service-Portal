@@ -1,4 +1,9 @@
 {
+  "common": {
+    "loading": "Loading...",
+    "siteName": "Al Dandashi Educational Foundation",
+    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+  },
   "topBar": {
     "switchLanguage": "العربية"
   },
@@ -18,24 +23,80 @@
   "home": {
     "pageTitle": "Home",
     "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
-    "title": "All your services in one place"
+    "hero": {
+      "eyebrow": "Al Dandashi Educational Foundation · Integrated Service Portal",
+      "titleLine1": "Every foundation service,",
+      "titleLine2": "in one place.",
+      "subtitle": "Submit your request online in minutes and follow it step by step until the decision — no visits, no paperwork.",
+      "searchLabel": "Search a service",
+      "searchPlaceholder": "Search a service: scholarship, certificate, hall booking...",
+      "browseButton": "Browse services",
+      "popularLabel": "Popular:",
+      "popularTags": {
+        "scholarship": "Scholarship",
+        "certificate": "Certificate",
+        "recommendation": "Recommendation",
+        "hallBooking": "Hall booking"
+      },
+      "stats": {
+        "onlineServicesValue": "8+",
+        "onlineServicesLabel": "Online services",
+        "responseTimeValue": "48 hrs",
+        "responseTimeLabel": "Avg. response time",
+        "liveTrackingValue": "100%",
+        "liveTrackingLabel": "Live request tracking"
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "title": "Three steps from idea to decision.",
+      "description": "We designed the request journey to be clear and fast: from sign-up to decision, everything in one place.",
+      "ctaButton": "Get started",
+      "steps": {
+        "createAccount": {
+          "title": "Create your account",
+          "description": "Sign up with your email and phone, then activate your account with an instant verification code."
+        },
+        "submitRequest": {
+          "title": "Submit your request",
+          "description": "Pick the right service, add details and drag & drop your documents."
+        },
+        "followDecision": {
+          "title": "Follow the decision",
+          "description": "Track your request live and talk to the assigned staff until a decision is made."
+        }
+      }
+    },
+    "featuredServices": {
+      "eyebrow": "Most requested",
+      "title": "Featured services",
+      "viewAll": "View all services ({{count}})",
+      "startRequest": "Start request"
+    },
+    "cta": {
+  "guest": {
+    "title": "Ready to submit your first request?",
+    "description": "Create a free account and track all your requests online from one place.",
+    "primaryButton": "Create account now"
   },
-  "common": { 
-    "loading": "Loading...",
-    "siteName": "Al Dandashi Educational Foundation",
-    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+  "auth": {
+    "title": "Need to submit a new request?",
+    "description": "Check the status of your current requests live, or browse our services to submit a new one.",
+    "primaryButton": "View my requests"
   },
-
+  "secondaryButton": "Browse services"
+}
+  },
   "footer": {
-  "portal": "Portal",
-  "foundation": "Foundation",
-  "contact": "Contact",
-  "programs": "Programs",
-  "news": "News",
-  "location": "Homs, Syria",
-  "copyright": "© {{year}} Al Dandashi Educational Foundation. All rights reserved.",
-  "legalNav": "Legal links",
-  "privacyPolicy": "Privacy policy",
-  "terms": "Terms"
+    "portal": "Portal",
+    "foundation": "Foundation",
+    "contact": "Contact",
+    "programs": "Programs",
+    "news": "News",
+    "location": "Homs, Syria",
+    "copyright": "© {{year}} Al Dandashi Educational Foundation. All rights reserved.",
+    "legalNav": "Legal links",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms"
   }
 }

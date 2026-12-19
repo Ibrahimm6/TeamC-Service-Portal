@@ -1,0 +1,34 @@
+import { useTranslation } from "react-i18next";
+import { FiArrowRight, FiClock } from "react-icons/fi";
+import PathConstants from "../../../routes/pathConstants";
+import { ServiceCardLink } from "./styles";
+
+const ServiceCard = ({ service }) => {
+  const { i18n } = useTranslation();
+  const lang = i18n.language?.startsWith("en") ? "en" : "ar";
+
+  return (
+    <ServiceCardLink to={`${PathConstants.SERVICES}/${service.slug}`}>
+      <div className="card-main">
+        <span className="icon-badge" aria-hidden="true">
+          <img src={service.icon} alt="" />
+        </span>
+
+        <div className="card-body">
+          <h3 className="title">{service.title[lang]}</h3>
+          <p className="description">{service.description[lang]}</p>
+          <span className="response-time">
+            <span>{service.responseTime[lang]}</span>
+            <FiClock aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+
+      <span className="arrow-badge" aria-hidden="true">
+        <FiArrowRight />
+      </span>
+    </ServiceCardLink>
+  );
+};
+
+export default ServiceCard;

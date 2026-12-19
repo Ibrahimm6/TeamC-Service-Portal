@@ -22,6 +22,26 @@ const variantStyles = {
       border-color: var(--secondary-color-hover);
     }
   `,
+  outline: css`
+    background-color: transparent;
+    color: var(--dark-color);
+    border-color: var(--border-strong);
+
+    &:hover:not(:disabled) {
+      background-color: var(--surface-sand);
+      border-color: var(--main-color);
+    }
+  `,
+  outlineDark: css`
+    background-color: transparent;
+    color: var(--dark-color);
+    border-color: color-mix(in srgb, var(--dark-color) 35%, transparent);
+
+    &:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--dark-color) 10%, transparent);
+      border-color: var(--dark-color);
+    }
+  `,
   ghost: css`
     background-color: transparent;
     color: var(--dark-color);
