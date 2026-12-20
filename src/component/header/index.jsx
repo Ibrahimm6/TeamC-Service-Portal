@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FiBell, FiChevronDown, FiLogOut, FiUser } from "react-icons/fi";
 import logo from "../../assets/brand/logo.svg";
+import { clearAuthToken, useIsAuthenticated } from "../../helpers/authStorage";
 import PathConstants from "../../routes/pathConstants";
 import CustomBtn from "../common/custom-btn";
 import TopBar from "../top-bar";
@@ -42,24 +43,20 @@ const getInitials = (fullName = "") => {
   return `${parts[0][0]}${parts[1][0]}`;
 };
 
-const Header = ({
-  user = null,
-  hasUnreadNotifications = false,
-  onLogout,
-}) => {
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  const menuRef = useRef(null);
+const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
   const { pathname } = useLocation();
   const { t } = useTranslation();
+  const authed = useIsAuthenticated();
+  const [openPath, setOpenPath] = useState(null);
+  const menuRef = useRef(null);
 
-  useEffect(() => {
-    setIsUserMenuOpen(false);
-  }, [pathname]);
+  const isUserMenuOpen = openPath === pathname;
+  const activeUser = user || (authed ? { name: t("nav.profile") } : null);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setIsUserMenuOpen(false);
+        setOpenPath(null);
       }
     };
 
@@ -68,10 +65,9 @@ const Header = ({
   }, []);
 
   const handleLogoutClick = () => {
-    setIsUserMenuOpen(false);
-    if (onLogout) {
-      onLogout();
-    }
+    setOpenPath(null);
+    clearAuthToken();
+    onLogout?.();
   };
 
   return (
@@ -93,7 +89,7 @@ const Header = ({
           </NavList>
 
           <ActionsGroup>
-            {user ? (
+            {activeUser ? (
               <>
                 <NotificationButton
                   to={PathConstants.NOTIFICATIONS}
@@ -106,12 +102,16 @@ const Header = ({
                 <UserMenuWrapper ref={menuRef}>
                   <UserPillButton
                     type="button"
-                    onClick={() => setIsUserMenuOpen((prev) => !prev)}
+                    onClick={() =>
+                      setOpenPath((prev) =>
+                        prev === pathname ? null : pathname,
+                      )
+                    }
                     aria-expanded={isUserMenuOpen}
                     aria-haspopup="menu"
                   >
-                    <UserAvatar>{getInitials(user.name)}</UserAvatar>
-                    <UserName>{user.name}</UserName>
+                    <UserAvatar>{getInitials(activeUser.name)}</UserAvatar>
+                    <UserName>{activeUser.name}</UserName>
                     <ChevronIcon $isOpen={isUserMenuOpen}>
                       <FiChevronDown aria-hidden="true" />
                     </ChevronIcon>
@@ -140,16 +140,12 @@ const Header = ({
               </>
             ) : (
               <>
-                <CustomBtn
-                  to={PathConstants.LOGIN}
-                  variant="ghost"
-                  text="nav.login"
-                />
-                <CustomBtn
-                  to={PathConstants.REGISTER}
-                  variant="primary"
-                  text="nav.register"
-                />
+                <CustomBtn to={PathConstants.LOGIN} variant="ghost">
+                  {t("nav.login")}
+                </CustomBtn>
+                <CustomBtn to={PathConstants.REGISTER} variant="primary">
+                  {t("nav.register")}
+                </CustomBtn>
               </>
             )}
           </ActionsGroup>

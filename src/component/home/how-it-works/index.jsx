@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { FiArrowRight } from "react-icons/fi";
-import environment from "../../../environment";
-import { getLocalStorage } from "../../../helpers/local-storage";
+import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
 import CustomBtn from "../../common/custom-btn";
 import { HowItWorksSection } from "./styles";
@@ -26,7 +25,7 @@ const STEPS = [
 
 const HowItWorks = () => {
   const { t } = useTranslation();
-  const isAuthenticated = Boolean(getLocalStorage(environment.token));
+  const isAuthenticated = useIsAuthenticated();
   const ctaPath = isAuthenticated
     ? PathConstants.SERVICES
     : PathConstants.REGISTER;

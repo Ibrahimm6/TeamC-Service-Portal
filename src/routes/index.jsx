@@ -1,14 +1,53 @@
 import React from "react";
+import GuestRoute from "./GuestRoute";
 import PathConstants from "./pathConstants";
 
 const HomePage = React.lazy(() => import("../pages/home"));
 const LoginPage = React.lazy(() => import("../pages/login"));
 const RegisterPage = React.lazy(() => import("../pages/register"));
+const VerifyEmailPage = React.lazy(() => import("../pages/verify-email"));
+const ForgotPasswordPage = React.lazy(() => import("../pages/forgot-password"));
+const ResetPasswordPage = React.lazy(() => import("../pages/reset-password"));
 
-const routes = [
-  { path: PathConstants.HOME, element: <HomePage /> },
-  { path: PathConstants.LOGIN, element: <LoginPage /> },
-  { path: PathConstants.REGISTER, element: <RegisterPage /> },
+const routes = [{ path: PathConstants.HOME, element: <HomePage /> }];
+
+export const authRoutes = [
+  {
+    path: PathConstants.LOGIN,
+    element: (
+      <GuestRoute>
+        <LoginPage />
+      </GuestRoute>
+    ),
+  },
+  {
+    path: PathConstants.REGISTER,
+    element: (
+      <GuestRoute>
+        <RegisterPage />
+      </GuestRoute>
+    ),
+  },
+  {
+    path: PathConstants.VERIFY_EMAIL,
+    element: <VerifyEmailPage />,
+  },
+  {
+    path: PathConstants.FORGOT_PASSWORD,
+    element: (
+      <GuestRoute>
+        <ForgotPasswordPage />
+      </GuestRoute>
+    ),
+  },
+  {
+    path: PathConstants.RESET_PASSWORD,
+    element: (
+      <GuestRoute>
+        <ResetPasswordPage />
+      </GuestRoute>
+    ),
+  },
 ];
 
 export default routes;

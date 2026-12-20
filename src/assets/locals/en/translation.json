@@ -74,18 +74,18 @@
       "startRequest": "Start request"
     },
     "cta": {
-  "guest": {
-    "title": "Ready to submit your first request?",
-    "description": "Create a free account and track all your requests online from one place.",
-    "primaryButton": "Create account now"
-  },
-  "auth": {
-    "title": "Need to submit a new request?",
-    "description": "Check the status of your current requests live, or browse our services to submit a new one.",
-    "primaryButton": "View my requests"
-  },
-  "secondaryButton": "Browse services"
-}
+      "guest": {
+        "title": "Ready to submit your first request?",
+        "description": "Create a free account and track all your requests online from one place.",
+        "primaryButton": "Create account now"
+      },
+      "auth": {
+        "title": "Need to submit a new request?",
+        "description": "Check the status of your current requests live, or browse our services to submit a new one.",
+        "primaryButton": "View my requests"
+      },
+      "secondaryButton": "Browse services"
+    }
   },
   "footer": {
     "portal": "Portal",
@@ -98,5 +98,113 @@
     "legalNav": "Legal links",
     "privacyPolicy": "Privacy policy",
     "terms": "Terms"
+  },
+  "auth": {
+    "copyright": "© {{year}} Al Dandashi Educational Foundation · Integrated Service Portal",
+    "otpDigitLabel": "Digit {{index}}",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "stepIndicator": "Step {{current}} of {{total}}",
+    "tabs": {
+      "ariaLabel": "Switch between create account and log in",
+      "register": "Create account",
+      "login": "Log in"
+    },
+    "passwordStrength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "otp": "Verification code"
+    },
+    "placeholders": {
+      "fullName": "Ahmad Mohammad Al-Khatib",
+      "email": "ahmad.k@mail.com",
+      "phone": "+963 944 123 456",
+      "password": "••••••••"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    },
+    "login": {
+      "pageTitle": "Log in",
+      "pageDescription": "Log in to track your requests and submit new ones.",
+      "title": "Welcome back 👋",
+      "description": "Log in to track your requests and submit new ones.",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "submit": "Log in",
+      "footerText": "Don't have an account?",
+      "footerLink": "Create account now"
+    },
+    "register": {
+      "pageTitle": "Create account",
+      "pageDescription": "Join the portal to submit and track your requests.",
+      "title": "Create a new account",
+      "description": "Join the portal to submit and track your requests.",
+      "passwordHint": "At least 8 characters, including a number and an uppercase letter",
+      "acceptTerms": "I agree to the <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>",
+      "submit": "Create account"
+    },
+    "verifyEmail": {
+      "pageTitle": "Verify your email",
+      "pageDescription": "Enter the verification code sent to your email to activate your account.",
+      "title": "Verify your email",
+      "description": "Enter the 6-digit code we sent to",
+      "descriptionFallback": "Enter your email address and the 6-digit code we sent you.",
+      "resendAfter": "You can resend in",
+      "resend": "Resend code",
+      "resending": "Sending...",
+      "resendSuccess": "A new verification code has been sent to your email.",
+      "changeEmail": "Change email",
+      "submit": "Verify & activate account",
+      "successMessage": "Your account has been verified. You can log in now."
+    },
+    "forgotPassword": {
+      "pageTitle": "Forgot password",
+      "pageDescription": "Enter your registered email to receive a password reset code.",
+      "title": "Forgot password?",
+      "description": "Enter your registered email address and we will send you a reset code.",
+      "emailHint": "We'll send the code if the email is registered with us",
+      "submit": "Send verification code",
+      "footerText": "Remembered your password?",
+      "footerLink": "Back to log in"
+    },
+    "resetPassword": {
+      "pageTitle": "Set a new password",
+      "pageDescription": "Enter the verification code and choose a new password for your account.",
+      "title": "Set a new password",
+      "description": "Enter the code sent to <email>{{email}}</email> and choose a new password.",
+      "descriptionFallback": "Enter your email, verification code, and choose a new password.",
+      "passwordHint": "At least 8 characters",
+      "submit": "Save password",
+      "successMessage": "Your password has been updated. You can log in now."
+    }
+  },
+  "validation": {
+    "fullNameRequired": "Full name is required",
+    "fullNameMin": "Name must be at least {{min}} characters",
+    "fullNameMax": "Name must not exceed {{max}} characters",
+    "emailRequired": "Email address is required",
+    "emailInvalid": "Please enter a valid email address",
+    "phoneRequired": "Phone number is required",
+    "phoneInvalid": "Please enter a valid phone number",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least {{min}} characters",
+    "passwordUppercase": "Password must contain at least one uppercase letter",
+    "passwordNumber": "Password must contain at least one number",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordsMustMatch": "Passwords do not match",
+    "otpRequired": "Verification code is required",
+    "otpInvalid": "Please enter the full 6-digit code",
+    "termsRequired": "You must agree to the terms and privacy policy"
   }
 }
