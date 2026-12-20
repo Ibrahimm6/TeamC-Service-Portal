@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { FiGlobe, FiMail, FiPhone } from "react-icons/fi";
+import globeIcon from "../../assets/icons/UI/globe.svg";
+import mailIcon from "../../assets/icons/UI/mail.svg";
+import phoneIcon from "../../assets/icons/UI/phone.svg";
+import Icon from "../common/icon";
 import {
   ContactGroup,
   ContactLink,
@@ -27,12 +30,12 @@ const TopBar = () => {
         <ContactGroup>
           <ContactLink href={PHONE_HREF}>
             <LtrText>{PHONE_NUMBER}</LtrText>
-            <FiPhone aria-hidden="true" />
+            <Icon src={phoneIcon} className="icon" />
           </ContactLink>
 
           <ContactLink href={`mailto:${CONTACT_EMAIL}`}>
             <LtrText>{CONTACT_EMAIL}</LtrText>
-            <FiMail aria-hidden="true" />
+            <Icon src={mailIcon} className="icon" />
           </ContactLink>
         </ContactGroup>
 
@@ -42,7 +45,7 @@ const TopBar = () => {
           aria-label={t("topBar.switchLanguage")}
         >
           <span>{t("topBar.switchLanguage")}</span>
-          <FiGlobe aria-hidden="true" />
+          <Icon src={globeIcon} className="icon" />
         </LanguageButton>
       </TopBarContent>
     </TopBarWrapper>

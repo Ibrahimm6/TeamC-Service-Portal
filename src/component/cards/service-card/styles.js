@@ -12,7 +12,9 @@ export const ServiceCardLink = styled(Link)`
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   text-align: start;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 
   &:hover {
     border-color: var(--border-gold);
@@ -85,8 +87,9 @@ export const ServiceCardLink = styled(Link)`
     font-size: var(--font-size-sm);
     color: var(--subtle-color);
 
-    svg {
-      font-size: 0.875rem;
+    .icon {
+      width: 0.875rem;
+      height: 0.875rem;
       color: var(--main-color);
       flex-shrink: 0;
     }
@@ -103,9 +106,11 @@ export const ServiceCardLink = styled(Link)`
     color: var(--dark-color);
     font-size: 0.9375rem;
     flex-shrink: 0;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
 
-    [dir="rtl"] & svg {
+    [dir="rtl"] & .icon {
       transform: scaleX(-1);
     }
   }

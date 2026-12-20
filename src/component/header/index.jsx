@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FiBell, FiChevronDown, FiLogOut, FiUser } from "react-icons/fi";
 import logo from "../../assets/brand/logo.svg";
+import bellIcon from "../../assets/icons/UI/bell.svg";
+import chevronDownIcon from "../../assets/icons/UI/chevron-down.svg";
+import logoutIcon from "../../assets/icons/UI/logout.svg";
+import userIcon from "../../assets/icons/UI/user.svg";
 import { clearAuthToken, useIsAuthenticated } from "../../helpers/authStorage";
 import PathConstants from "../../routes/pathConstants";
 import Avatar from "../common/avatar";
 import CustomBtn from "../common/custom-btn";
+import Icon from "../common/icon";
 import TopBar from "../top-bar";
 import {
   ActionsGroup,
@@ -43,11 +47,7 @@ const getInitials = (fullName = "") => {
   return `${parts[0][0]}${parts[1][0]}`;
 };
 
-const Header = ({
-  user = null,
-  hasUnreadNotifications = false,
-  onLogout,
-}) => {
+const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const authed = useIsAuthenticated();
@@ -99,7 +99,7 @@ const Header = ({
                   to={PathConstants.NOTIFICATIONS}
                   aria-label={t("nav.notifications")}
                 >
-                  <FiBell aria-hidden="true" />
+                  <Icon src={bellIcon} />
                   {hasUnreadNotifications && <UnreadDot />}
                 </NotificationButton>
 
@@ -108,7 +108,7 @@ const Header = ({
                     type="button"
                     onClick={() =>
                       setOpenPath((prev) =>
-                        prev === pathname ? null : pathname
+                        prev === pathname ? null : pathname,
                       )
                     }
                     aria-expanded={isUserMenuOpen}
@@ -117,14 +117,14 @@ const Header = ({
                     <Avatar initials={getInitials(activeUser.name)} size="S" />
                     <UserName>{activeUser.name}</UserName>
                     <ChevronIcon $isOpen={isUserMenuOpen}>
-                      <FiChevronDown aria-hidden="true" />
+                      <Icon src={chevronDownIcon} />
                     </ChevronIcon>
                   </UserPillButton>
 
                   {isUserMenuOpen && (
                     <UserDropdown role="menu">
                       <DropdownLink to={PathConstants.PROFILE} role="menuitem">
-                        <FiUser aria-hidden="true" />
+                        <Icon src={userIcon} />
                         <span>{t("nav.profile")}</span>
                       </DropdownLink>
 
@@ -135,7 +135,7 @@ const Header = ({
                         onClick={handleLogoutClick}
                         role="menuitem"
                       >
-                        <FiLogOut aria-hidden="true" />
+                        <Icon src={logoutIcon} />
                         <span>{t("nav.logout")}</span>
                       </DropdownLogoutButton>
                     </UserDropdown>

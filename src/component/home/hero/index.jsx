@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FiArrowRight, FiSearch } from "react-icons/fi";
 import motifFan from "../../../assets/brand/motif-fan.svg";
+import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
+import searchIcon from "../../../assets/icons/UI/search.svg";
 import PathConstants from "../../../routes/pathConstants";
 import CustomBtn from "../../common/custom-btn";
+import Icon from "../../common/icon";
 import {
   ButtonArrow,
   Eyebrow,
@@ -67,7 +69,9 @@ const Hero = () => {
     const trimmed = query.trim();
 
     if (trimmed) {
-      navigate(`${PathConstants.SERVICES}?search=${encodeURIComponent(trimmed)}`);
+      navigate(
+        `${PathConstants.SERVICES}?search=${encodeURIComponent(trimmed)}`,
+      );
       return;
     }
 
@@ -94,7 +98,7 @@ const Hero = () => {
           </SrOnlyLabel>
 
           <SearchIcon aria-hidden="true">
-            <FiSearch />
+            <Icon src={searchIcon} />
           </SearchIcon>
 
           <SearchInput
@@ -108,7 +112,7 @@ const Hero = () => {
           <CustomBtn type="submit" variant="primary">
             <span>{t("home.hero.browseButton")}</span>
             <ButtonArrow aria-hidden="true">
-              <FiArrowRight />
+              <Icon src={arrowRightIcon} />
             </ButtonArrow>
           </CustomBtn>
         </SearchForm>

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FiArrowRight } from "react-icons/fi";
+import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
 import {
   FEATURED_SERVICES,
   TOTAL_SERVICES_COUNT,
@@ -7,6 +7,7 @@ import {
 import PathConstants from "../../../routes/pathConstants";
 import { FeaturedServiceCard, ServiceCard } from "../../cards";
 import CustomBtn from "../../common/custom-btn";
+import Icon from "../../common/icon";
 import { FeaturedServicesSection } from "./styles";
 
 const FeaturedServices = () => {
@@ -33,7 +34,7 @@ const FeaturedServices = () => {
               })}
             </span>
             <span className="arrow" aria-hidden="true">
-              <FiArrowRight />
+              <Icon src={arrowRightIcon} />
             </span>
           </CustomBtn>
         </div>

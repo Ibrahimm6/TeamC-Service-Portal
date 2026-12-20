@@ -35,14 +35,18 @@ export const FormInputWrapper = styled.div`
       border-color: var(--focus-border);
       box-shadow: var(--focus-ring);
 
-      .field-icon img {
-        opacity: 0.85;
+      .field-icon {
+        color: var(--gold-700);
       }
     }
 
     &.has-error {
       background-color: var(--danger-bg);
       border-color: var(--danger);
+
+      .field-icon {
+        color: var(--ink-500);
+      }
 
       &:focus-within {
         box-shadow: 0 0 0 3px
@@ -51,8 +55,13 @@ export const FormInputWrapper = styled.div`
     }
 
     &.is-disabled {
-      opacity: 0.6;
+      background-color: var(--ink-100);
       cursor: not-allowed;
+
+      .field-icon {
+        color: var(--ink-400);
+        opacity: 0.55;
+      }
     }
   }
 
@@ -61,14 +70,30 @@ export const FormInputWrapper = styled.div`
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: var(--ink-400);
+    color: var(--ink-500);
+    transition:
+      color 0.2s ease,
+      opacity 0.2s ease;
 
-    img {
+    .icon-mask {
+      display: inline-block;
       width: 1.125rem;
       height: 1.125rem;
-      object-fit: contain;
-      opacity: 0.5;
-      transition: opacity 0.2s ease;
+      background-color: currentColor;
+      -webkit-mask-image: var(--icon-url);
+      mask-image: var(--icon-url);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
     }
   }
 
@@ -90,6 +115,7 @@ export const FormInputWrapper = styled.div`
     }
 
     &:disabled {
+      color: var(--ink-400);
       cursor: not-allowed;
     }
 
@@ -121,6 +147,15 @@ export const FormInputWrapper = styled.div`
     box-shadow: 0 0 0 1000px var(--danger-bg) inset;
   }
 
+  .input-field.is-disabled .field-control:-webkit-autofill,
+  .input-field.is-disabled .field-control:-webkit-autofill:hover,
+  .input-field.is-disabled .field-control:-webkit-autofill:focus,
+  .input-field.is-disabled .field-control:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--ink-400);
+    -webkit-box-shadow: 0 0 0 1000px var(--ink-100) inset;
+    box-shadow: 0 0 0 1000px var(--ink-100) inset;
+  }
+
   .toggle-password {
     display: inline-flex;
     align-items: center;
@@ -145,6 +180,7 @@ export const FormInputWrapper = styled.div`
     }
 
     &:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
   }

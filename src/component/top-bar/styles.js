@@ -34,7 +34,7 @@ export const ContactLink = styled.a`
     color: var(--gold-300);
   }
 
-  svg {
+  .icon {
     width: 0.9375rem;
     height: 0.9375rem;
     color: var(--gold-400);
@@ -68,7 +68,7 @@ export const LanguageButton = styled.button`
     color: var(--gold-300);
   }
 
-  svg {
+  .icon {
     width: 0.9375rem;
     height: 0.9375rem;
     color: var(--gold-400);

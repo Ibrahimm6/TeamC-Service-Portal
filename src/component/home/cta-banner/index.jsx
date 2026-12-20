@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { FiArrowRight } from "react-icons/fi";
 import logo from "../../../assets/brand/logo.svg";
+import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
 import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
 import CustomBtn from "../../common/custom-btn";
+import Icon from "../../common/icon";
 import { CtaBannerSection } from "./styles";
 
 const CtaBanner = () => {
@@ -33,7 +34,7 @@ const CtaBanner = () => {
           <CustomBtn to={primaryPath} variant="secondary">
             <span>{t(`home.cta.${stateKey}.primaryButton`)}</span>
             <span className="arrow" aria-hidden="true">
-              <FiArrowRight />
+              <Icon src={arrowRightIcon} />
             </span>
           </CustomBtn>
 

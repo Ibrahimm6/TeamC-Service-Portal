@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FiEye, FiEyeOff } from "react-icons/fi";
+import { FiEyeOff } from "react-icons/fi";
+import eyeIcon from "../../../assets/icons/UI/eye.svg";
+import Icon from "../icon";
 import { FormInputWrapper } from "./styles";
 
 const FormInput = ({
@@ -49,7 +51,11 @@ const FormInput = ({
       <div className={fieldClasses}>
         {icon && (
           <span className="field-icon" aria-hidden="true">
-            {typeof icon === "string" ? <img src={icon} alt="" /> : icon}
+            {typeof icon === "string" ? (
+              <Icon src={icon} size="1.125rem" />
+            ) : (
+              icon
+            )}
           </span>
         )}
 
@@ -80,7 +86,7 @@ const FormInput = ({
             }
             onClick={() => setShowPassword((prev) => !prev)}
           >
-            {showPassword ? <FiEyeOff /> : <FiEye />}
+            {showPassword ? <FiEyeOff /> : <Icon src={eyeIcon} />}
           </button>
         )}
       </div>

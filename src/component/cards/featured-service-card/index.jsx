@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FiArrowRight, FiClock } from "react-icons/fi";
 import motifFan from "../../../assets/brand/motif-fan.svg";
+import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
+import clockIcon from "../../../assets/icons/UI/clock.svg";
 import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
+import Icon from "../../common/icon";
 import { FeaturedCardWrapper } from "./styles";
 
 const FeaturedServiceCard = ({ service }) => {
@@ -41,13 +43,13 @@ const FeaturedServiceCard = ({ service }) => {
       <div className="card-footer">
         <span className="response-time">
           <span>{service.responseTime[lang]}</span>
-          <FiClock aria-hidden="true" />
+          <Icon src={clockIcon} className="icon" />
         </span>
 
         <Link to={startRequestPath} className="start-link">
           <span>{t("home.featuredServices.startRequest")}</span>
           <span className="arrow" aria-hidden="true">
-            <FiArrowRight />
+            <Icon src={arrowRightIcon} />
           </span>
         </Link>
       </div>

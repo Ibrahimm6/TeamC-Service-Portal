@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { FiArrowRight } from "react-icons/fi";
+import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
 import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
 import CustomBtn from "../../common/custom-btn";
+import Icon from "../../common/icon";
 import { HowItWorksSection } from "./styles";
 
 const STEPS = [
@@ -44,7 +45,7 @@ const HowItWorks = () => {
             <CustomBtn to={ctaPath} variant="secondary">
               <span>{t("home.howItWorks.ctaButton")}</span>
               <span className="arrow" aria-hidden="true">
-                <FiArrowRight />
+                <Icon src={arrowRightIcon} />
               </span>
             </CustomBtn>
           </div>

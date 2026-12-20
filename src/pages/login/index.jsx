@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
-import { FiArrowRight } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import lockIcon from "../../assets/icons/UI/lock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
 import { AuthCard, AuthTabs } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
+import Icon from "../../component/common/icon";
 import Toggle from "../../component/common/toggle";
 import { setAuthToken } from "../../helpers/authStorage";
 import PathConstants from "../../routes/pathConstants";
@@ -136,7 +137,7 @@ const LoginPage = () => {
           >
             <span>{t("auth.login.submit")}</span>
             <span className="arrow" aria-hidden="true">
-              <FiArrowRight />
+              <Icon src={arrowRightIcon} />
             </span>
           </CustomBtn>
         </LoginForm>

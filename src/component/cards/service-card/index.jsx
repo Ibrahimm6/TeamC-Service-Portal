@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { FiArrowRight, FiClock } from "react-icons/fi";
+import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
+import clockIcon from "../../../assets/icons/UI/clock.svg";
 import PathConstants from "../../../routes/pathConstants";
+import Icon from "../../common/icon";
 import { ServiceCardLink } from "./styles";
 
 const ServiceCard = ({ service }) => {
@@ -19,13 +21,13 @@ const ServiceCard = ({ service }) => {
           <p className="description">{service.description[lang]}</p>
           <span className="response-time">
             <span>{service.responseTime[lang]}</span>
-            <FiClock aria-hidden="true" />
+            <Icon src={clockIcon} className="icon" />
           </span>
         </div>
       </div>
 
       <span className="arrow-badge" aria-hidden="true">
-        <FiArrowRight />
+        <Icon src={arrowRightIcon} className="icon" />
       </span>
     </ServiceCardLink>
   );

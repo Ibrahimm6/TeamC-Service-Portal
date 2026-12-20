@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
-import { FiArrowRight } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
 import { AuthCard, AuthForm, StepIndicator } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
+import Icon from "../../component/common/icon";
 import PathConstants from "../../routes/pathConstants";
 import { getForgotPasswordSchema } from "../../validations/auth";
 
@@ -84,7 +85,7 @@ const ForgotPasswordPage = () => {
           >
             <span>{t("auth.forgotPassword.submit")}</span>
             <span className="arrow" aria-hidden="true">
-              <FiArrowRight />
+              <Icon src={arrowRightIcon} />
             </span>
           </CustomBtn>
         </AuthForm>

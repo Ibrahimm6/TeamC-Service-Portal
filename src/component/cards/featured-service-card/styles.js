@@ -117,8 +117,9 @@ export const FeaturedCardWrapper = styled.article`
     font-size: var(--font-size-sm);
     color: var(--ink-300);
 
-    svg {
-      font-size: 1rem;
+    .icon {
+      width: 0.9375rem;
+      height: 0.9375rem;
       color: var(--gold-400);
       flex-shrink: 0;
     }

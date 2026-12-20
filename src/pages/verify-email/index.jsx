@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
-import { FiClock } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import clockIcon from "../../assets/icons/UI/clock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
 import { AuthCard } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
+import Icon from "../../component/common/icon";
 import OtpInput from "../../component/common/otp-input";
 import PathConstants from "../../routes/pathConstants";
 import { getVerifyEmailSchema } from "../../validations/auth";
@@ -30,13 +31,13 @@ const VerifyEmailPage = () => {
 
   const [alert, setAlert] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(
-    stateEmail ? RESEND_COOLDOWN : 0,
+    stateEmail ? RESEND_COOLDOWN : 0
   );
   const [resendLoading, setResendLoading] = useState(false);
 
   const validationSchema = useMemo(
     () => getVerifyEmailSchema(t, requireEmail),
-    [t, requireEmail],
+    [t, requireEmail]
   );
 
   useEffect(() => {
@@ -187,7 +188,7 @@ const VerifyEmailPage = () => {
           >
             <span>{t("auth.verifyEmail.resendAfter")}</span>
             <span className="countdown-badge">
-              <FiClock aria-hidden="true" />
+              <Icon src={clockIcon} />
               <span>{formatTimer(secondsLeft)}</span>
             </span>
           </div>

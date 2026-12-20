@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { Trans, useTranslation } from "react-i18next";
-import { FiArrowRight, FiCheck } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
+import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
+import checkIcon from "../../assets/icons/UI/check.svg";
 import lockIcon from "../../assets/icons/UI/lock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import phoneIcon from "../../assets/icons/UI/phone.svg";
@@ -11,6 +12,7 @@ import AppTemplate from "../../component/app-template";
 import { AuthCard, AuthTabs, PasswordStrength } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
+import Icon from "../../component/common/icon";
 import PathConstants from "../../routes/pathConstants";
 import { getRegisterSchema } from "../../validations/auth";
 import { RegisterForm } from "./styles";
@@ -151,7 +153,7 @@ const RegisterPage = () => {
                     formik.values.acceptTerms ? "checked" : ""
                   } ${termsError ? "has-error" : ""}`}
                 >
-                  {formik.values.acceptTerms && <FiCheck />}
+                  {formik.values.acceptTerms && <Icon src={checkIcon} />}
                 </span>
               </span>
 
@@ -191,7 +193,7 @@ const RegisterPage = () => {
           >
             <span>{t("auth.register.submit")}</span>
             <span className="arrow" aria-hidden="true">
-              <FiArrowRight />
+              <Icon src={arrowRightIcon} />
             </span>
           </CustomBtn>
         </RegisterForm>
