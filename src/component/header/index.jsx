@@ -5,6 +5,7 @@ import { FiBell, FiChevronDown, FiLogOut, FiUser } from "react-icons/fi";
 import logo from "../../assets/brand/logo.svg";
 import { clearAuthToken, useIsAuthenticated } from "../../helpers/authStorage";
 import PathConstants from "../../routes/pathConstants";
+import Avatar from "../common/avatar";
 import CustomBtn from "../common/custom-btn";
 import TopBar from "../top-bar";
 import {
@@ -22,7 +23,6 @@ import {
   NavList,
   NotificationButton,
   UnreadDot,
-  UserAvatar,
   UserDropdown,
   UserMenuWrapper,
   UserName,
@@ -43,7 +43,11 @@ const getInitials = (fullName = "") => {
   return `${parts[0][0]}${parts[1][0]}`;
 };
 
-const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
+const Header = ({
+  user = null,
+  hasUnreadNotifications = false,
+  onLogout,
+}) => {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const authed = useIsAuthenticated();
@@ -104,13 +108,13 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
                     type="button"
                     onClick={() =>
                       setOpenPath((prev) =>
-                        prev === pathname ? null : pathname,
+                        prev === pathname ? null : pathname
                       )
                     }
                     aria-expanded={isUserMenuOpen}
                     aria-haspopup="menu"
                   >
-                    <UserAvatar>{getInitials(activeUser.name)}</UserAvatar>
+                    <Avatar initials={getInitials(activeUser.name)} size="S" />
                     <UserName>{activeUser.name}</UserName>
                     <ChevronIcon $isOpen={isUserMenuOpen}>
                       <FiChevronDown aria-hidden="true" />

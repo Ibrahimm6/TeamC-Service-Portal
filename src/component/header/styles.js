@@ -132,20 +132,6 @@ export const UserPillButton = styled.button`
   }
 `;
 
-export const UserAvatar = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 50%;
-  background-color: var(--secondary-color);
-  color: var(--gold-300);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  flex-shrink: 0;
-`;
 
 export const UserName = styled.span`
   font-family: var(--font-heading);

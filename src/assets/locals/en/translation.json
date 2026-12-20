@@ -206,5 +206,11 @@
     "otpRequired": "Verification code is required",
     "otpInvalid": "Please enter the full 6-digit code",
     "termsRequired": "You must agree to the terms and privacy policy"
+  },
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "moreInfo": "More info needed"
   }
 }
