@@ -1,17 +1,11 @@
 import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import ScrollToTop from "../../helpers/scroll-to-top";
+import MainLoader from "../main-loader";
 
 const Layout = () => {
-  const { t } = useTranslation();
-
   return (
-    <Suspense
-      fallback={
-        <div className="container page-section">{t("common.loading")}</div>
-      }
-    >
+    <Suspense fallback={<MainLoader fullScreen />}>
       <ScrollToTop />
       <Outlet />
     </Suspense>

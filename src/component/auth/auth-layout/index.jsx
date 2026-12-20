@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import logoLight from "../../../assets/brand/logo-light.svg";
 import motifFan from "../../../assets/brand/motif-fan.svg";
 import PathConstants from "../../../routes/pathConstants";
-import AuthCard from "../auth-card";
+import MainLoader from "../../main-loader";
 import { AuthLayoutWrapper } from "./styles";
 
 const AuthLayout = () => {
@@ -22,9 +22,7 @@ const AuthLayout = () => {
       </Link>
 
       <main className="content">
-        <Suspense
-          fallback={<AuthCard centered description={t("common.loading")} />}
-        >
+        <Suspense fallback={<MainLoader variant="dark" />}>
           <Outlet />
         </Suspense>
       </main>
