@@ -2,8 +2,9 @@ import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { AuthLayout } from "./component/auth";
 import Layout from "./component/layout";
-import routes from "./routes";
+import routes, { authRoutes } from "./routes";
 
 const App = () => {
   const { i18n } = useTranslation();
@@ -16,6 +17,16 @@ const App = () => {
           {routes.map((route) => (
             <Route key={route.path} path={route.path} element={route.element} />
           ))}
+
+          <Route element={<AuthLayout />}>
+            {authRoutes.map((route) => (
+              <Route
+                key={route.path}
+                path={route.path}
+                element={route.element}
+              />
+            ))}
+          </Route>
         </Route>
       </Routes>
 

@@ -1,15 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { FiArrowRight } from "react-icons/fi";
 import logo from "../../../assets/brand/logo.svg";
-import environment from "../../../environment";
-import { getLocalStorage } from "../../../helpers/local-storage";
+import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
 import CustomBtn from "../../common/custom-btn";
 import { CtaBannerSection } from "./styles";
 
 const CtaBanner = () => {
   const { t } = useTranslation();
-  const isAuthenticated = Boolean(getLocalStorage(environment.token));
+  const isAuthenticated = useIsAuthenticated();
 
   const stateKey = isAuthenticated ? "auth" : "guest";
   const primaryPath = isAuthenticated

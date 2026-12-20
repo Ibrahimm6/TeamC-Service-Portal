@@ -12,10 +12,6 @@ export const FeaturedCardWrapper = styled.article`
   text-align: start;
   transition: background-color 0.2s ease;
 
-  &:hover {
-    background-color: var(--secondary-color-hover);
-  }
-
   .card-overlay {
     position: absolute;
     inset: 0;
@@ -30,9 +26,9 @@ export const FeaturedCardWrapper = styled.article`
 
   .motif {
     position: absolute;
-    bottom: 1.5rem;
-    inset-inline-end: -3rem;
-    width: 28rem;
+    bottom: 4rem;
+    inset-inline-end: -8rem;
+    width: 35rem;
     max-width: none;
     height: auto;
     opacity: 0.2;
@@ -122,7 +118,7 @@ export const FeaturedCardWrapper = styled.article`
     color: var(--ink-300);
 
     svg {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       color: var(--gold-400);
       flex-shrink: 0;
     }
@@ -133,22 +129,26 @@ export const FeaturedCardWrapper = styled.article`
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.75rem;
+    margin-inline-end: -0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
     font-family: var(--font-heading);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     color: var(--gold-300);
     white-space: nowrap;
     pointer-events: auto;
-    transition: color 0.2s ease;
+    transition: border-color 0.2s ease;
 
     &:hover {
-      color: var(--gold-100);
+      border-color: color-mix(in srgb, var(--ink-300) 45%, transparent);
     }
 
     &:focus-visible {
       outline: 2px solid var(--focus-border);
-      outline-offset: 4px;
-      border-radius: var(--radius-sm);
+      outline-offset: 2px;
     }
   }
 

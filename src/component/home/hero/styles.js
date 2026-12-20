@@ -6,18 +6,6 @@ export const HeroSection = styled.section`
   overflow: hidden;
   background-color: var(--secondary-color);
   padding-block: 5.5rem 4.5rem;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at 50% 42%,
-      color-mix(in srgb, var(--main-color) 16%, transparent) 0%,
-      transparent 62%
-    );
-    pointer-events: none;
-  }
 `;
 
 export const MotifImage = styled.img`

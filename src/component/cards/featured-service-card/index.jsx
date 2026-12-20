@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FiArrowRight, FiClock } from "react-icons/fi";
 import motifFan from "../../../assets/brand/motif-fan.svg";
-import environment from "../../../environment";
-import { getLocalStorage } from "../../../helpers/local-storage";
+import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
 import { FeaturedCardWrapper } from "./styles";
 
@@ -11,7 +10,7 @@ const FeaturedServiceCard = ({ service }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "ar";
 
-  const isAuthenticated = Boolean(getLocalStorage(environment.token));
+  const isAuthenticated = useIsAuthenticated();
   const servicePath = `${PathConstants.SERVICES}/${service.slug}`;
   const startRequestPath = isAuthenticated ? servicePath : PathConstants.REGISTER;
 

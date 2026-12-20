@@ -29,15 +29,27 @@ const AppTemplate = ({
         rawCanonical.startsWith("/") ? rawCanonical : `/${rawCanonical}`
       }`;
 
+  const helmet = (
+    <Helmet>
+      <title>{title}</title>
+      <meta name="title" content={title} />
+      <meta name="description" content={description} />
+      <link rel="canonical" href={canonicalUrl} />
+    </Helmet>
+  );
+
+  if (!navbar && !footer) {
+    return (
+      <>
+        {helmet}
+        {children}
+      </>
+    );
+  }
+
   return (
     <PageWrapper>
-      <Helmet>
-        <title>{title}</title>
-        <meta name="title" content={title} />
-        <meta name="description" content={description} />
-        <link rel="canonical" href={canonicalUrl} />
-      </Helmet>
-
+      {helmet}
       {navbar && <Header />}
       <MainContent>{children}</MainContent>
       {footer && <Footer />}

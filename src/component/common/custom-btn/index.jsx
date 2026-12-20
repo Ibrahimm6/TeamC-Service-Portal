@@ -1,23 +1,45 @@
-import { useTranslation } from "react-i18next";
 import { StyledButton, StyledLink } from "./styles";
 
 const CustomBtn = ({
-  text,
   children,
   to,
   type = "button",
   variant = "primary",
+  size = "medium",
   fullWidth = false,
   disabled = false,
+  loading = false,
   onClick,
-  ...rest
+  ...props
 }) => {
-  const { t } = useTranslation();
-  const content = text ? t(text) : children;
+  const isDisabled = disabled || loading;
+
+  const content = (
+    <>
+      {loading && <span className="btn-spinner" aria-hidden="true" />}
+      {children}
+    </>
+  );
 
   if (to) {
     return (
-      <StyledLink to={to} $variant={variant} $fullWidth={fullWidth} {...rest}>
+      <StyledLink
+        to={to}
+        $variant={variant}
+        $size={size}
+        $fullWidth={fullWidth}
+        aria-disabled={isDisabled || undefined}
+        aria-busy={loading || undefined}
+        tabIndex={isDisabled ? -1 : undefined}
+        onClick={(event) => {
+          if (isDisabled) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event);
+        }}
+        {...props}
+      >
         {content}
       </StyledLink>
     );
@@ -26,11 +48,13 @@ const CustomBtn = ({
   return (
     <StyledButton
       type={type}
-      disabled={disabled}
-      onClick={onClick}
       $variant={variant}
+      $size={size}
       $fullWidth={fullWidth}
-      {...rest}
+      disabled={isDisabled}
+      aria-busy={loading || undefined}
+      onClick={onClick}
+      {...props}
     >
       {content}
     </StyledButton>
