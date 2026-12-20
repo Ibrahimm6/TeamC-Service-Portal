@@ -5,8 +5,11 @@ import {
   Hero,
   HowItWorks,
 } from "../../component/home";
+import MainLoader from "../../component/main-loader";
 
 const HomePage = () => {
+  return <MainLoader fullScreen />;
+
   return (
     <AppTemplate
       pageTitle="home.pageTitle"
