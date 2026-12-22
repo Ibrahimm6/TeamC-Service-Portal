@@ -14,7 +14,9 @@ const FeaturedServiceCard = ({ service }) => {
 
   const isAuthenticated = useIsAuthenticated();
   const servicePath = `${PathConstants.SERVICES}/${service.slug}`;
-  const startRequestPath = isAuthenticated ? servicePath : PathConstants.REGISTER;
+  const startRequestPath = isAuthenticated
+    ? servicePath
+    : PathConstants.REGISTER;
 
   return (
     <FeaturedCardWrapper>
@@ -42,8 +44,8 @@ const FeaturedServiceCard = ({ service }) => {
 
       <div className="card-footer">
         <span className="response-time">
-          <span>{service.responseTime[lang]}</span>
           <Icon src={clockIcon} className="icon" />
+          <span>{service.responseTime[lang]}</span>
         </span>
 
         <Link to={startRequestPath} className="start-link">

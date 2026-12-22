@@ -36,7 +36,7 @@ import {
 const NAV_LINKS = [
   { key: "nav.home", path: PathConstants.HOME, end: true },
   { key: "nav.services", path: PathConstants.SERVICES },
-  { key: "nav.myRequests", path: PathConstants.MY_REQUESTS },
+  { key: "nav.myRequests", path: PathConstants.SERVICE_REQUEST },
   { key: "nav.about", path: PathConstants.ABOUT },
 ];
 
@@ -144,9 +144,6 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
               </>
             ) : (
               <>
-                <CustomBtn to={PathConstants.LOGIN} variant="ghost">
-                  {t("nav.login")}
-                </CustomBtn>
                 <CustomBtn to={PathConstants.REGISTER} variant="primary">
                   {t("nav.register")}
                 </CustomBtn>

@@ -212,5 +212,35 @@
     "approved": "Approved",
     "rejected": "Rejected",
     "moreInfo": "More info needed"
+  },
+  "services": {
+    "pageTitle": "Services Directory",
+    "pageDescription": "Browse all available online services at Al Dandashi Educational Foundation.",
+    "breadcrumbLabel": "Breadcrumb",
+    "title": "Services Directory",
+    "subtitle": "{{count}} online services available — choose what you need and start right away.",
+    "searchPlaceholder": "Search for a service...",
+    "categoriesLabel": "Categories",
+    "categories": {
+      "all": "All Services",
+      "educational": "Educational",
+      "financial": "Financial",
+      "documents": "Documents & Certificates",
+      "bookings": "Bookings"
+    },
+    "showingCount": "Showing {{count}} services",
+    "showingCountOne": "Showing 1 service",
+    "sortLabel": "Sort:",
+    "sort": {
+      "popular": "Most requested",
+      "fastest": "Fastest response",
+      "alphabetical": "Alphabetical"
+    },
+    "startRequest": "Start request",
+    "helpTitle": "Didn't find what you need?",
+    "helpDescription": "Our team is ready to assist and guide you to the right service.",
+    "contactUs": "Contact us",
+    "empty": "No services match your search.",
+    "resetFilters": "Show all services"
   }
 }

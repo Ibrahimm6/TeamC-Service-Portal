@@ -212,5 +212,35 @@
     "approved": "مقبول",
     "rejected": "مرفوض",
     "moreInfo": "بحاجة إلى معلومات"
+  },
+  "services": {
+    "pageTitle": "دليل الخدمات",
+    "pageDescription": "تصفح جميع الخدمات الإلكترونية المتاحة في مؤسسة الدندشي التعليمية.",
+    "breadcrumbLabel": "مسار التنقل",
+    "title": "دليل الخدمات",
+    "subtitle": "{{count}} خدمات إلكترونية متاحة — اختر ما يناسبك وابدأ طلبك فوراً.",
+    "searchPlaceholder": "ابحث عن خدمة...",
+    "categoriesLabel": "الفئات",
+    "categories": {
+      "all": "جميع الخدمات",
+      "educational": "تعليمية",
+      "financial": "مالية",
+      "documents": "وثائق وشهادات",
+      "bookings": "حجوزات"
+    },
+    "showingCount": "عرض {{count}} خدمات",
+    "showingCountOne": "عرض خدمة واحدة",
+    "sortLabel": "ترتيب:",
+    "sort": {
+      "popular": "الأكثر طلباً",
+      "fastest": "الأسرع رداً",
+      "alphabetical": "أبجدياً"
+    },
+    "startRequest": "ابدأ الطلب",
+    "helpTitle": "لم تجد ما تبحث عنه؟",
+    "helpDescription": "فريقنا جاهز لمساعدتك وتوجيهك للخدمة المناسبة.",
+    "contactUs": "تواصل معنا",
+    "empty": "لم يتم العثور على خدمات مطابقة لبحثك.",
+    "resetFilters": "عرض جميع الخدمات"
   }
 }

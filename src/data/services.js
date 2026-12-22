@@ -6,12 +6,23 @@ import scholarshipIcon from "../assets/icons/services/Scholarship.svg";
 
 export const TOTAL_SERVICES_COUNT = 8;
 
-export const FEATURED_SERVICES = [
+export const SERVICE_CATEGORIES = [
+  { key: "all", labelKey: "services.categories.all" },
+  { key: "educational", labelKey: "services.categories.educational" },
+  { key: "financial", labelKey: "services.categories.financial" },
+  { key: "documents", labelKey: "services.categories.documents" },
+  { key: "bookings", labelKey: "services.categories.bookings" },
+];
+
+export const SERVICES = [
   {
     id: 1,
     index: "01",
     slug: "excellence-scholarship",
+    category: "educational",
     isFeatured: true,
+    popularity: 100,
+    responseDays: 10,
     icon: scholarshipIcon,
     title: {
       ar: "منحة التفوق الدراسي",
@@ -30,7 +41,10 @@ export const FEATURED_SERVICES = [
     id: 2,
     index: "02",
     slug: "training-course-enrollment",
+    category: "educational",
     isFeatured: false,
+    popularity: 90,
+    responseDays: 3,
     icon: courseIcon,
     title: {
       ar: "التسجيل في دورة تدريبية",
@@ -49,7 +63,10 @@ export const FEATURED_SERVICES = [
     id: 3,
     index: "03",
     slug: "completion-certificate",
+    category: "documents",
     isFeatured: false,
+    popularity: 85,
+    responseDays: 2,
     icon: certificateIcon,
     title: {
       ar: "طلب شهادة إتمام",
@@ -68,7 +85,10 @@ export const FEATURED_SERVICES = [
     id: 4,
     index: "04",
     slug: "academic-consultation",
+    category: "bookings",
     isFeatured: false,
+    popularity: 75,
+    responseDays: 5,
     icon: consultationIcon,
     title: {
       ar: "استشارة أكاديمية",
@@ -87,7 +107,10 @@ export const FEATURED_SERVICES = [
     id: 5,
     index: "05",
     slug: "recommendation-letter",
+    category: "documents",
     isFeatured: false,
+    popularity: 70,
+    responseDays: 7,
     icon: letterIcon,
     title: {
       ar: "خطاب توصية رسمي",
@@ -102,4 +125,72 @@ export const FEATURED_SERVICES = [
       en: "Response within 7 days",
     },
   },
+  {
+    id: 6,
+    index: "06",
+    slug: "specialized-workshop",
+    category: "educational",
+    isFeatured: false,
+    popularity: 65,
+    responseDays: 4,
+    icon: courseIcon,
+    title: {
+      ar: "التسجيل في ورشة عمل",
+      en: "Specialized workshop registration",
+    },
+    description: {
+      ar: "شارك في ورشات عملية مكثفة بإشراف مدربين مختصين.",
+      en: "Join hands-on workshops led by experienced trainers.",
+    },
+    responseTime: {
+      ar: "الرد خلال 4 أيام",
+      en: "Response within 4 days",
+    },
+  },
+  {
+    id: 7,
+    index: "07",
+    slug: "financial-aid-request",
+    category: "financial",
+    isFeatured: false,
+    popularity: 60,
+    responseDays: 10,
+    icon: scholarshipIcon,
+    title: {
+      ar: "طلب مساعدة مالية",
+      en: "Financial aid request",
+    },
+    description: {
+      ar: "دعم مالي مخصص للطلاب المستوفين لشروط الإعانة الدراسية.",
+      en: "Targeted financial support for eligible students.",
+    },
+    responseTime: {
+      ar: "الرد خلال 10 أيام عمل",
+      en: "Response within 10 working days",
+    },
+  },
+  {
+    id: 8,
+    index: "08",
+    slug: "study-hall-booking",
+    category: "bookings",
+    isFeatured: false,
+    popularity: 55,
+    responseDays: 1,
+    icon: consultationIcon,
+    title: {
+      ar: "حجز قاعة دراسة",
+      en: "Study hall booking",
+    },
+    description: {
+      ar: "احجز مساحة هادئة للدراسة الفردية أو الجماعية في مقر المؤسسة.",
+      en: "Reserve a quiet space for individual or group study.",
+    },
+    responseTime: {
+      ar: "الرد خلال يوم عمل",
+      en: "Response within 1 working day",
+    },
+  },
 ];
+
+export const FEATURED_SERVICES = SERVICES.slice(0, 5);

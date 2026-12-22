@@ -13,7 +13,7 @@ const CtaBanner = () => {
 
   const stateKey = isAuthenticated ? "auth" : "guest";
   const primaryPath = isAuthenticated
-    ? PathConstants.MY_REQUESTS
+    ? PathConstants.SERVICE_REQUEST
     : PathConstants.REGISTER;
 
   return (
@@ -23,9 +23,7 @@ const CtaBanner = () => {
           <h2 id="cta-banner-heading" className="heading">
             {t(`home.cta.${stateKey}.title`)}
           </h2>
-          <p className="description">
-            {t(`home.cta.${stateKey}.description`)}
-          </p>
+          <p className="description">{t(`home.cta.${stateKey}.description`)}</p>
         </div>
 
         <div className="actions">

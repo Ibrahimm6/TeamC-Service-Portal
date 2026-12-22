@@ -2,7 +2,7 @@ const PathConstants = {
   HOME: "/",
   SERVICES: "/services",
   SERVICE_DETAILS: "/services/:slug",
-  MY_REQUESTS: "/my-requests",
+  SERVICE_REQUEST: "/services/:slug/request",
   ABOUT: "/about",
   PROGRAMS: "/programs",
   NEWS: "/news",

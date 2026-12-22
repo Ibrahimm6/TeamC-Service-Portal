@@ -20,8 +20,8 @@ const ServiceCard = ({ service }) => {
           <h3 className="title">{service.title[lang]}</h3>
           <p className="description">{service.description[lang]}</p>
           <span className="response-time">
-            <span>{service.responseTime[lang]}</span>
             <Icon src={clockIcon} className="icon" />
+            <span>{service.responseTime[lang]}</span>
           </span>
         </div>
       </div>
