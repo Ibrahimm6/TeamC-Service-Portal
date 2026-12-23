@@ -1,6 +1,7 @@
 import React from "react";
 import GuestRoute from "./GuestRoute";
 import PathConstants from "./pathConstants";
+import ProtectedRoute from "./ProtectedRoute";
 
 const HomePage = React.lazy(() => import("../pages/home"));
 const LoginPage = React.lazy(() => import("../pages/login"));
@@ -10,6 +11,7 @@ const ForgotPasswordPage = React.lazy(() => import("../pages/forgot-password"));
 const ResetPasswordPage = React.lazy(() => import("../pages/reset-password"));
 const ServicesPage = React.lazy(() => import("../pages/services"));
 const ServiceDetailsPage = React.lazy(() => import("../pages/service-details"));
+const ServiceRequestPage = React.lazy(() => import("../pages/service-request"));
 
 const routes = [
   {
@@ -19,6 +21,14 @@ const routes = [
   { path: PathConstants.SERVICES, element: <ServicesPage /> },
   { path: PathConstants.SERVICES, element: <ServicesPage /> },
   { path: PathConstants.SERVICE_DETAILS, element: <ServiceDetailsPage /> },
+  {
+    path: PathConstants.SERVICE_REQUEST,
+    element: (
+      <ProtectedRoute>
+        <ServiceRequestPage />
+      </ProtectedRoute>
+    ),
+  },
 ];
 
 export const authRoutes = [

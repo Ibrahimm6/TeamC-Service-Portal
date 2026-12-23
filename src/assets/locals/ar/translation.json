@@ -293,5 +293,69 @@
       "description": "لم نتمكن من العثور على الخدمة المطلوبة، قد يكون الرابط غير صحيح.",
       "backButton": "العودة لدليل الخدمات"
     }
+  },
+  "fileChip": {
+    "download": "تحميل الملف {{name}}",
+    "remove": "حذف الملف {{name}}"
+  },
+  "serviceRequest": {
+    "pageTitle": "تقديم طلب جديد",
+    "pageDescription": "أكمل بيانات طلبك وأرفق المستندات الداعمة لإرساله إلكترونياً.",
+    "breadcrumbLabel": "مسار التنقل",
+    "breadcrumbCurrent": "تقديم طلب",
+    "title": "تقديم طلب جديد",
+    "subtitle": "جميع الحقول اختيارية — يمكنك إرسال الطلب مباشرة أو إضافة تفاصيل ومرفقات.",
+    "optional": "اختياري",
+    "selectedService": {
+      "title": "الخدمة المختارة",
+      "change": "تغيير"
+    },
+    "details": {
+      "title": "تفاصيل الطلب",
+      "placeholder": "اكتب تفاصيل طلبك أو أي ملاحظات إضافية هنا...",
+      "maxLengthHint": "الحد الأقصى للنص هو {{max}} حرف."
+    },
+    "attachments": {
+      "title": "المرفقات",
+      "dropTitle": "اسحب الملفات وأفلتها هنا",
+      "dropHint": "حتى {{maxSize}} ميغابايت للملف · {{maxFiles}} ملفات كحد أقصى · PDF, JPG, PNG, DOCX",
+      "browse": "تصفح الملفات",
+      "sizeKb": "{{size}} كيلوبايت",
+      "sizeMb": "{{size}} ميغابايت",
+      "uploading": "جارٍ الرفع... {{progress}}%",
+      "errors": {
+        "invalidType": "صيغة الملف غير مدعومة (المسموح: PDF, JPG, PNG, DOCX)",
+        "tooLarge": "الملف أكبر من {{max}} ميغابايت",
+        "maxFiles": "تم تجاوز الحد الأقصى ({{max}} ملفات)"
+      }
+    },
+    "privacyNote": "بياناتك ومرفقاتك محفوظة بشكل آمن ولا يطلع عليها إلا الموظفون المختصون.",
+    "actionBar": {
+      "filesOne": "مرفق واحد",
+      "filesTwo": "مرفقان",
+      "filesCount": "{{count}} مرفقات",
+      "charsOne": "حرف واحد",
+      "charsTwo": "حرفان",
+      "charsFew": "{{count}} أحرف",
+      "charsCount": "{{count}} حرفاً",
+      "submit": "إرسال الطلب",
+      "cancel": "إلغاء"
+    },
+    "successMessage": "تم إرسال طلبك بنجاح.",
+    "errors": {
+      "removeInvalidFiles": "يرجى حذف الملفات المرفوضة قبل إرسال الطلب.",
+      "generic": "حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى."
+    },
+    "notFound": {
+      "pageTitle": "الخدمة غير موجودة",
+      "title": "الخدمة غير موجودة",
+      "description": "لم نتمكن من العثور على الخدمة المطلوبة، قد يكون الرابط غير صحيح."
+    },
+    "unavailable": {
+      "pageTitle": "الخدمة غير متاحة",
+      "title": "الخدمة غير متاحة حالياً",
+      "description": "لا يمكن تقديم طلبات جديدة لهذه الخدمة في الوقت الحالي. يُرجى المحاولة لاحقاً."
+    },
+    "backToServices": "العودة لدليل الخدمات"
   }
 }

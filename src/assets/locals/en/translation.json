@@ -293,5 +293,69 @@
       "description": "We couldn't find the requested service. The link may be incorrect.",
       "backButton": "Back to services"
     }
+  },
+  "fileChip": {
+    "download": "Download {{name}}",
+    "remove": "Remove {{name}}"
+  },
+  "serviceRequest": {
+    "pageTitle": "Submit a new request",
+    "pageDescription": "Complete your request details and attach supporting documents online.",
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbCurrent": "New request",
+    "title": "Submit a new request",
+    "subtitle": "All fields are optional — you can submit right away or add details and attachments.",
+    "optional": "Optional",
+    "selectedService": {
+      "title": "Selected service",
+      "change": "Change"
+    },
+    "details": {
+      "title": "Request details",
+      "placeholder": "Write your request details or any additional notes here...",
+      "maxLengthHint": "Maximum {{max}} characters."
+    },
+    "attachments": {
+      "title": "Attachments",
+      "dropTitle": "Drag & drop files here",
+      "dropHint": "Up to {{maxSize}} MB per file · Max {{maxFiles}} files · PDF, JPG, PNG, DOCX",
+      "browse": "Browse files",
+      "sizeKb": "{{size}} KB",
+      "sizeMb": "{{size}} MB",
+      "uploading": "Uploading... {{progress}}%",
+      "errors": {
+        "invalidType": "Unsupported file type (allowed: PDF, JPG, PNG, DOCX)",
+        "tooLarge": "File is larger than {{max}} MB",
+        "maxFiles": "Maximum limit reached ({{max}} files)"
+      }
+    },
+    "privacyNote": "Your data and attachments are stored securely and only accessible to authorized staff.",
+    "actionBar": {
+      "filesOne": "1 attachment",
+      "filesTwo": "2 attachments",
+      "filesCount": "{{count}} attachments",
+      "charsOne": "1 character",
+      "charsTwo": "2 characters",
+      "charsFew": "{{count}} characters",
+      "charsCount": "{{count}} characters",
+      "submit": "Submit request",
+      "cancel": "Cancel"
+    },
+    "successMessage": "Your request has been submitted successfully.",
+    "errors": {
+      "removeInvalidFiles": "Please remove the rejected files before submitting.",
+      "generic": "Something went wrong while submitting your request. Please try again."
+    },
+    "notFound": {
+      "pageTitle": "Service not found",
+      "title": "Service not found",
+      "description": "We couldn't find the requested service. The link may be incorrect."
+    },
+    "unavailable": {
+      "pageTitle": "Service unavailable",
+      "title": "Service currently unavailable",
+      "description": "New requests cannot be submitted for this service right now. Please check back later."
+    },
+    "backToServices": "Back to services"
   }
 }
