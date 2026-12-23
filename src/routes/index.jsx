@@ -9,6 +9,7 @@ const VerifyEmailPage = React.lazy(() => import("../pages/verify-email"));
 const ForgotPasswordPage = React.lazy(() => import("../pages/forgot-password"));
 const ResetPasswordPage = React.lazy(() => import("../pages/reset-password"));
 const ServicesPage = React.lazy(() => import("../pages/services"));
+const ServiceDetailsPage = React.lazy(() => import("../pages/service-details"));
 
 const routes = [
   {
@@ -16,6 +17,8 @@ const routes = [
     element: <HomePage />,
   },
   { path: PathConstants.SERVICES, element: <ServicesPage /> },
+  { path: PathConstants.SERVICES, element: <ServicesPage /> },
+  { path: PathConstants.SERVICE_DETAILS, element: <ServiceDetailsPage /> },
 ];
 
 export const authRoutes = [

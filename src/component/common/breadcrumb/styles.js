@@ -22,23 +22,27 @@ export const BreadcrumbNav = styled.nav`
   }
 
   a {
-    color: var(--muted-color);
+    color: ${({ $variant }) =>
+      $variant === "dark" ? "var(--ink-300)" : "var(--muted-color)"};
     text-decoration: none;
     transition: color 0.2s ease;
 
     &:hover {
-      color: var(--secondary-color);
+      color: ${({ $variant }) =>
+        $variant === "dark" ? "var(--ink-0)" : "var(--secondary-color)"};
     }
   }
 
   .separator {
-    color: var(--subtle-color);
+    color: ${({ $variant }) =>
+      $variant === "dark" ? "var(--ink-500)" : "var(--subtle-color)"};
     font-size: 0.85rem;
     line-height: 1;
   }
 
   .current {
-    color: var(--main-color);
+    color: ${({ $variant }) =>
+      $variant === "dark" ? "var(--gold-300)" : "var(--main-color)"};
     font-weight: var(--font-weight-semibold);
   }
 `;

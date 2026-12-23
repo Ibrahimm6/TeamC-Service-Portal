@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { BreadcrumbNav } from "./styles";
 
-const Breadcrumb = ({ items, ariaLabel }) => {
+const Breadcrumb = ({ items, ariaLabel, variant = "light" }) => {
   return (
-    <BreadcrumbNav aria-label={ariaLabel}>
+    <BreadcrumbNav aria-label={ariaLabel} $variant={variant}>
       <ol>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

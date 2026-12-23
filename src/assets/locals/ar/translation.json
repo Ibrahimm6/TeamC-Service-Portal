@@ -242,5 +242,56 @@
     "contactUs": "تواصل معنا",
     "empty": "لم يتم العثور على خدمات مطابقة لبحثك.",
     "resetFilters": "عرض جميع الخدمات"
+  },
+  "serviceDetails": {
+    "pageTitle": "تفاصيل الخدمة",
+    "pageDescription": "تعرّف على تفاصيل الخدمة وشروط الأهلية والمستندات المطلوبة قبل التقديم.",
+    "breadcrumbLabel": "مسار التنقل",
+    "tabsAriaLabel": "أقسام صفحة الخدمة",
+    "categoryLabels": {
+      "educational": "خدمة تعليمية",
+      "financial": "خدمة مالية",
+      "documents": "وثائق وشهادات",
+      "bookings": "خدمة حجوزات"
+    },
+    "meta": {
+      "responseTime": "مدة الاستجابة",
+      "documents": "المستندات",
+      "documentsOne": "مستند واحد",
+      "documentsTwo": "مستندان",
+      "documentsCount": "{{count}} مستندات",
+      "audience": "المستفيدون",
+      "deadline": "آخر موعد"
+    },
+    "tabs": {
+      "overview": "نظرة عامة",
+      "eligibility": "شروط الأهلية",
+      "documents": "ما الذي تحتاج تجهيزه",
+      "responseTime": "مدة الاستجابة"
+    },
+    "sections": {
+      "overview": "نظرة عامة",
+      "eligibility": "شروط الأهلية",
+      "documents": "ما الذي تحتاج تجهيزه",
+      "responseTime": "مدة الاستجابة المتوقعة"
+    },
+    "applyCard": {
+      "available": "التقديم متاح",
+      "unavailable": "غير متاحة",
+      "title": "جاهز للتقديم؟",
+      "subtitle": "أقل من 3 دقائق لتعبئة الطلب وإرفاق المستندات.",
+      "responseTime": "مدة الاستجابة",
+      "fees": "الرسوم",
+      "applyButton": "تقديم طلب",
+      "loginRequired": "يتطلب تسجيل الدخول",
+      "unavailableTitle": "الخدمة غير متاحة حالياً",
+      "unavailableSubtitle": "لا يمكن تقديم طلبات جديدة لهذه الخدمة في الوقت الحالي. يُرجى المحاولة لاحقاً."
+    },
+    "notFound": {
+      "pageTitle": "الخدمة غير موجودة",
+      "title": "الخدمة غير موجودة",
+      "description": "لم نتمكن من العثور على الخدمة المطلوبة، قد يكون الرابط غير صحيح.",
+      "backButton": "العودة لدليل الخدمات"
+    }
   }
 }

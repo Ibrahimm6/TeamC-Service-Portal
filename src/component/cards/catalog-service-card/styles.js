@@ -111,6 +111,11 @@ export const Card = styled.article`
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.75rem;
+    margin-inline-end: -0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
     font-family: var(--font-heading);
     font-size: 0.8125rem;
     font-weight: var(--font-weight-semibold);
@@ -119,11 +124,18 @@ export const Card = styled.article`
     white-space: nowrap;
     transition:
       gap 0.2s ease,
-      color 0.2s ease;
+      color 0.2s ease,
+      border-color 0.2s ease;
 
     &:hover {
       color: var(--secondary-color);
       gap: 0.5rem;
+      border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-border);
+      outline-offset: 2px;
     }
 
     .arrow {

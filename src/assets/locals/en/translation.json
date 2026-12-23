@@ -242,5 +242,56 @@
     "contactUs": "Contact us",
     "empty": "No services match your search.",
     "resetFilters": "Show all services"
+  },
+  "serviceDetails": {
+    "pageTitle": "Service Details",
+    "pageDescription": "Review service details, eligibility criteria, and required documents before applying.",
+    "breadcrumbLabel": "Breadcrumb",
+    "tabsAriaLabel": "Service page sections",
+    "categoryLabels": {
+      "educational": "Educational service",
+      "financial": "Financial service",
+      "documents": "Documents & certificates",
+      "bookings": "Booking service"
+    },
+    "meta": {
+      "responseTime": "Response time",
+      "documents": "Documents",
+      "documentsOne": "1 document",
+      "documentsTwo": "2 documents",
+      "documentsCount": "{{count}} documents",
+      "audience": "Audience",
+      "deadline": "Deadline"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "eligibility": "Eligibility",
+      "documents": "What to prepare",
+      "responseTime": "Response time"
+    },
+    "sections": {
+      "overview": "Overview",
+      "eligibility": "Eligibility criteria",
+      "documents": "What you need to prepare",
+      "responseTime": "Expected response time"
+    },
+    "applyCard": {
+      "available": "Open for applications",
+      "unavailable": "Unavailable",
+      "title": "Ready to apply?",
+      "subtitle": "Less than 3 minutes to complete the request and attach documents.",
+      "responseTime": "Response time",
+      "fees": "Fees",
+      "applyButton": "Apply now",
+      "loginRequired": "Login required",
+      "unavailableTitle": "Service currently unavailable",
+      "unavailableSubtitle": "New requests cannot be submitted for this service right now. Please check back later."
+    },
+    "notFound": {
+      "pageTitle": "Service not found",
+      "title": "Service not found",
+      "description": "We couldn't find the requested service. The link may be incorrect.",
+      "backButton": "Back to services"
+    }
   }
 }
