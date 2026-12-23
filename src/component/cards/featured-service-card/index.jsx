@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import motifFan from "../../../assets/brand/motif-fan.svg";
 import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
 import clockIcon from "../../../assets/icons/UI/clock.svg";
-import { useIsAuthenticated } from "../../../helpers/authStorage";
 import PathConstants from "../../../routes/pathConstants";
 import Icon from "../../common/icon";
 import { FeaturedCardWrapper } from "./styles";
@@ -12,11 +11,14 @@ const FeaturedServiceCard = ({ service }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "ar";
 
-  const isAuthenticated = useIsAuthenticated();
-  const servicePath = `${PathConstants.SERVICES}/${service.slug}`;
-  const startRequestPath = isAuthenticated
-    ? servicePath
-    : PathConstants.REGISTER;
+  const servicePath = PathConstants.SERVICE_DETAILS.replace(
+    ":slug",
+    service.slug,
+  );
+  const startRequestPath = PathConstants.SERVICE_REQUEST.replace(
+    ":slug",
+    service.slug,
+  );
 
   return (
     <FeaturedCardWrapper>

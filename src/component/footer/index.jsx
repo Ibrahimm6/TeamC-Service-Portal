@@ -27,7 +27,7 @@ const CONTACT_EMAIL = "info@aldandashi.org";
 
 const PORTAL_LINKS = [
   { key: "nav.services", path: PathConstants.SERVICES },
-  { key: "nav.myRequests", path: PathConstants.SERVICE_REQUEST },
+  { key: "nav.myRequests", path: PathConstants.MY_REQUESTS },
   { key: "nav.register", path: PathConstants.REGISTER },
 ];
 

@@ -23,7 +23,7 @@ const ResetPasswordPage = () => {
 
   const validationSchema = useMemo(
     () => getResetPasswordSchema(t, requireEmail),
-    [t, requireEmail]
+    [t, requireEmail],
   );
 
   const formik = useFormik({
@@ -132,7 +132,7 @@ const ResetPasswordPage = () => {
             icon={lockIcon}
             label={t("auth.fields.newPassword")}
             placeholder={t("auth.placeholders.password")}
-            helperText={t("auth.resetPassword.passwordHint")}
+            helperText={t("auth.register.passwordHint")}
             value={formik.values.password}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}

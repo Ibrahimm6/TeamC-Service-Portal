@@ -89,9 +89,7 @@ export const getResetPasswordSchema = (t, requireEmail = false) =>
   Yup.object({
     email: requireEmail ? getEmailField(t) : Yup.string().trim(),
     code: getOtpField(t),
-    password: Yup.string()
-      .required(t("validation.passwordRequired"))
-      .min(8, t("validation.passwordMin", { min: 8 })),
+    password: getStrongPasswordField(t),
     confirmPassword: Yup.string()
       .required(t("validation.confirmPasswordRequired"))
       .oneOf([Yup.ref("password")], t("validation.passwordsMustMatch")),

@@ -13,7 +13,7 @@ const CtaBanner = () => {
 
   const stateKey = isAuthenticated ? "auth" : "guest";
   const primaryPath = isAuthenticated
-    ? PathConstants.SERVICE_REQUEST
+    ? PathConstants.MY_REQUESTS
     : PathConstants.REGISTER;
 
   return (
