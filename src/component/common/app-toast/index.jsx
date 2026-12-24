@@ -1,12 +1,22 @@
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "react-toastify/dist/ReactToastify.css";
-import checkCircleIcon from "../../../assets/icons/UI/check-circle.svg";
 import alertIcon from "../../../assets/icons/UI/alert.svg";
+import checkCircleIcon from "../../../assets/icons/UI/check-circle.svg";
 import infoIcon from "../../../assets/icons/UI/info.svg";
 import xCircleIcon from "../../../assets/icons/UI/x-circle.svg";
 import xIcon from "../../../assets/icons/UI/x.svg";
+import PathConstants from "../../../routes/pathConstants";
 import Icon from "../icon";
 import { StyledToastContainer } from "./styles";
+
+const AUTH_PATHS = new Set([
+  PathConstants.LOGIN,
+  PathConstants.REGISTER,
+  PathConstants.VERIFY_EMAIL,
+  PathConstants.FORGOT_PASSWORD,
+  PathConstants.RESET_PASSWORD,
+]);
 
 const TOAST_ICONS = {
   success: checkCircleIcon,
@@ -34,10 +44,13 @@ const ToastCloseButton = ({ closeToast, label }) => (
 
 const AppToast = () => {
   const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
   const isArabic = i18n.language?.startsWith("ar");
+  const hasHeader = !AUTH_PATHS.has(pathname);
 
   return (
     <StyledToastContainer
+      $hasHeader={hasHeader}
       position={isArabic ? "top-left" : "top-right"}
       rtl={isArabic}
       autoClose={3500}
@@ -54,7 +67,6 @@ const AppToast = () => {
           label={t("common.closeNotification")}
         />
       )}
-      progressClassName="toast-progress"
     />
   );
 };

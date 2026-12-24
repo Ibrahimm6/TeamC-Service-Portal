@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useFormik } from "formik";
 import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import lockIcon from "../../assets/icons/UI/lock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
@@ -19,8 +20,6 @@ const ResetPasswordPage = () => {
   const stateEmail = location.state?.email || "";
   const requireEmail = !stateEmail;
 
-  const [alert, setAlert] = useState(null);
-
   const validationSchema = useMemo(
     () => getResetPasswordSchema(t, requireEmail),
     [t, requireEmail],
@@ -35,23 +34,18 @@ const ResetPasswordPage = () => {
     },
     validationSchema,
     onSubmit: async (_values, { setSubmitting }) => {
-      setAlert(null);
-
       try {
-        // TODO: integrate reset password endpoint later
+        // TODO: integrate reset password endpoint later (show otp_invalid/expired/locked & field errors inline)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
-        navigate(PathConstants.LOGIN, {
-          replace: true,
-          state: {
-            alert: {
-              type: "success",
-              key: "auth.resetPassword.successMessage",
-            },
-          },
+        toast.success(t("auth.resetPassword.successMessage"), {
+          toastId: "reset-password-success",
         });
+        navigate(PathConstants.LOGIN, { replace: true });
       } catch {
-        setAlert({ type: "danger", key: "auth.errors.generic" });
+        toast.error(t("auth.errors.generic"), {
+          toastId: "auth-generic-error",
+        });
       } finally {
         setSubmitting(false);
       }
@@ -81,8 +75,6 @@ const ResetPasswordPage = () => {
         topContent={<StepIndicator current={2} total={2} />}
         title={t("auth.resetPassword.title")}
         description={description}
-        alertMessage={alert ? t(alert.key) : null}
-        alertType={alert?.type}
       >
         <AuthForm onSubmit={formik.handleSubmit} noValidate>
           {requireEmail && (

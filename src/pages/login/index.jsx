@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import lockIcon from "../../assets/icons/UI/lock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
@@ -20,16 +21,8 @@ const LoginPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const [alert, setAlert] = useState(() => location.state?.alert || null);
-
-  useEffect(() => {
-    if (location.state?.alert) {
-      navigate(location.pathname, {
-        replace: true,
-        state: { ...location.state, alert: undefined },
-      });
-    }
-  }, [location.pathname, location.state, navigate]);
+  // Kept for persistent inline errors (401 invalid credentials, 403 unverified/deactivated)
+  const [alert, setAlert] = useState(null);
 
   const validationSchema = useMemo(() => getLoginSchema(t), [t]);
 
@@ -44,7 +37,7 @@ const LoginPage = () => {
       setAlert(null);
 
       try {
-        // TODO: integrate auth login endpoint later
+        // TODO: integrate auth login endpoint later (setAlert on 401/403 inline errors)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
         const from = location.state?.from;
@@ -53,9 +46,14 @@ const LoginPage = () => {
           : PathConstants.HOME;
 
         setAuthToken("mock-token", values.rememberMe);
+        toast.success(t("auth.login.successMessage"), {
+          toastId: "login-success",
+        });
         navigate(redirectTo, { replace: true });
       } catch {
-        setAlert({ type: "danger", key: "auth.errors.generic" });
+        toast.error(t("auth.errors.generic"), {
+          toastId: "auth-generic-error",
+        });
       } finally {
         setSubmitting(false);
       }
@@ -74,7 +72,6 @@ const LoginPage = () => {
         title={t("auth.login.title")}
         description={t("auth.login.description")}
         alertMessage={alert ? t(alert.key) : null}
-        alertType={alert?.type}
         footerText={t("auth.login.footerText")}
         footerLinkText={t("auth.login.footerLink")}
         footerLinkTo={PathConstants.REGISTER}

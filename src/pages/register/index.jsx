@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useFormik } from "formik";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import checkIcon from "../../assets/icons/UI/check.svg";
 import lockIcon from "../../assets/icons/UI/lock.svg";
@@ -20,7 +21,6 @@ import { RegisterForm } from "./styles";
 const RegisterPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [alert, setAlert] = useState(null);
 
   const validationSchema = useMemo(() => getRegisterSchema(t), [t]);
 
@@ -34,17 +34,20 @@ const RegisterPage = () => {
     },
     validationSchema,
     onSubmit: async (values, { setSubmitting }) => {
-      setAlert(null);
-
       try {
-        // TODO: integrate auth register endpoint later
+        // TODO: integrate auth register endpoint later (map 400/409 errors.fields inline via setErrors)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
+        toast.success(t("auth.register.successMessage"), {
+          toastId: "register-success",
+        });
         navigate(PathConstants.VERIFY_EMAIL, {
           state: { email: values.email.trim() },
         });
       } catch {
-        setAlert({ type: "danger", key: "auth.errors.generic" });
+        toast.error(t("auth.errors.generic"), {
+          toastId: "auth-generic-error",
+        });
       } finally {
         setSubmitting(false);
       }
@@ -65,8 +68,6 @@ const RegisterPage = () => {
         topContent={<AuthTabs active="register" />}
         title={t("auth.register.title")}
         description={t("auth.register.description")}
-        alertMessage={alert ? t(alert.key) : null}
-        alertType={alert?.type}
       >
         <RegisterForm onSubmit={formik.handleSubmit} noValidate>
           <FormInput

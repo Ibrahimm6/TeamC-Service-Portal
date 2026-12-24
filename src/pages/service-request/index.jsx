@@ -115,7 +115,9 @@ const ServiceRequestPage = () => {
 
     const hasInvalidFiles = files.some((item) => item.status === "error");
     if (hasInvalidFiles) {
-      toast.error(t("serviceRequest.errors.removeInvalidFiles"));
+      toast.error(t("serviceRequest.errors.removeInvalidFiles"), {
+        toastId: "service-request-invalid-files",
+      });
       return;
     }
 
@@ -129,12 +131,14 @@ const ServiceRequestPage = () => {
       await new Promise((resolve) => setTimeout(resolve, 600));
 
       // TODO: finalize feedback UX (toast vs modal vs inline) and redirect to PathConstants.MY_REQUESTS once built
-      toast.success(t("serviceRequest.successMessage"));
+      toast.success(t("serviceRequest.successMessage"), {
+        toastId: "service-request-success",
+      });
       navigate(PathConstants.SERVICES, { replace: true });
     } catch {
-      toast.error(t("serviceRequest.errors.generic"));
-    } finally {
-      setIsSubmitting(false);
+      toast.error(t("serviceRequest.errors.generic"), {
+        toastId: "service-request-generic-error",
+      });
     }
   };
 

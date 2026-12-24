@@ -144,7 +144,8 @@
       "forgotPassword": "Forgot password?",
       "submit": "Log in",
       "footerText": "Don't have an account?",
-      "footerLink": "Create account now"
+      "footerLink": "Create account now",
+      "successMessage": "Logged in successfully."
     },
     "register": {
       "pageTitle": "Create account",
@@ -153,7 +154,8 @@
       "description": "Join the portal to submit and track your requests.",
       "passwordHint": "At least 8 characters, including a number and an uppercase letter",
       "acceptTerms": "I agree to the <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>",
-      "submit": "Create account"
+      "submit": "Create account",
+      "successMessage": "Account created successfully. A verification code has been sent to your email."
     },
     "verifyEmail": {
       "pageTitle": "Verify your email",
@@ -177,7 +179,8 @@
       "emailHint": "We'll send the code if the email is registered with us",
       "submit": "Send verification code",
       "footerText": "Remembered your password?",
-      "footerLink": "Back to log in"
+      "footerLink": "Back to log in",
+      "successMessage": "If this email is registered, a verification code has been sent."
     },
     "resetPassword": {
       "pageTitle": "Set a new password",
@@ -188,6 +191,9 @@
       "passwordHint": "At least 8 characters",
       "submit": "Save password",
       "successMessage": "Your password has been updated. You can log in now."
+    },
+    "logout": {
+      "successMessage": "Logged out successfully."
     }
   },
   "validation": {

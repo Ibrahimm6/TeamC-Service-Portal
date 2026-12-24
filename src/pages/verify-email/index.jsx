@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import clockIcon from "../../assets/icons/UI/clock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
@@ -29,15 +30,14 @@ const VerifyEmailPage = () => {
   const stateEmail = location.state?.email || "";
   const requireEmail = !stateEmail;
 
-  const [alert, setAlert] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(
-    stateEmail ? RESEND_COOLDOWN : 0
+    stateEmail ? RESEND_COOLDOWN : 0,
   );
   const [resendLoading, setResendLoading] = useState(false);
 
   const validationSchema = useMemo(
     () => getVerifyEmailSchema(t, requireEmail),
-    [t, requireEmail]
+    [t, requireEmail],
   );
 
   useEffect(() => {
@@ -53,20 +53,18 @@ const VerifyEmailPage = () => {
     },
     validationSchema,
     onSubmit: async (_values, { setSubmitting }) => {
-      setAlert(null);
-
       try {
-        // TODO: integrate verify email endpoint later
+        // TODO: integrate verify email endpoint later (show otp_invalid/expired/locked inline via setFieldError("code", ...))
         await new Promise((resolve) => setTimeout(resolve, 600));
 
-        navigate(PathConstants.LOGIN, {
-          replace: true,
-          state: {
-            alert: { type: "success", key: "auth.verifyEmail.successMessage" },
-          },
+        toast.success(t("auth.verifyEmail.successMessage"), {
+          toastId: "verify-email-success",
         });
+        navigate(PathConstants.LOGIN, { replace: true });
       } catch {
-        setAlert({ type: "danger", key: "auth.errors.generic" });
+        toast.error(t("auth.errors.generic"), {
+          toastId: "auth-generic-error",
+        });
       } finally {
         setSubmitting(false);
       }
@@ -82,16 +80,19 @@ const VerifyEmailPage = () => {
       if (errors.email) return;
     }
 
-    setAlert(null);
     setResendLoading(true);
 
     try {
-      // TODO: integrate resend OTP endpoint later
+      // TODO: integrate resend OTP endpoint later (use toast.warning + sync secondsLeft on 429 resend_cooldown)
       await new Promise((resolve) => setTimeout(resolve, 600));
       setSecondsLeft(RESEND_COOLDOWN);
-      setAlert({ type: "success", key: "auth.verifyEmail.resendSuccess" });
+      toast.success(t("auth.verifyEmail.resendSuccess"), {
+        toastId: "verify-email-resend-success",
+      });
     } catch {
-      setAlert({ type: "danger", key: "auth.errors.generic" });
+      toast.error(t("auth.errors.generic"), {
+        toastId: "auth-generic-error",
+      });
     } finally {
       setResendLoading(false);
     }
@@ -121,8 +122,6 @@ const VerifyEmailPage = () => {
         icon={<img src={mailIcon} alt="" />}
         title={t("auth.verifyEmail.title")}
         description={description}
-        alertMessage={alert ? t(alert.key) : null}
-        alertType={alert?.type}
         footer={
           <AuthFooterActions>
             <button

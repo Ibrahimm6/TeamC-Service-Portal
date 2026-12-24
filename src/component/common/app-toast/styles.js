@@ -3,21 +3,19 @@ import styled from "styled-components";
 
 export const StyledToastContainer = styled(ToastContainer)`
   &&.Toastify__toast-container {
-    width: min(24rem, calc(100vw - 2rem));
+    --toastify-toast-width: min(25rem, calc(100vw - 2rem));
+    --toastify-toast-top: ${({ $hasHeader }) =>
+      $hasHeader ? "7.75rem" : "1.5rem"};
+    --toastify-toast-left: 1.5rem;
+    --toastify-toast-right: 1.5rem;
+    --toastify-color-progress-success: var(--success);
+    --toastify-color-progress-error: var(--danger);
+    --toastify-color-progress-warning: var(--warning);
+    --toastify-color-progress-info: var(--info);
+    --toastify-color-progress-bgo: 0.18;
+
+    width: var(--toastify-toast-width);
     padding: 0;
-  }
-
-  &&.Toastify__toast-container--top-left,
-  &&.Toastify__toast-container--top-right {
-    top: 7.75rem;
-  }
-
-  &&.Toastify__toast-container--top-left {
-    left: 1.5rem;
-  }
-
-  &&.Toastify__toast-container--top-right {
-    right: 1.5rem;
   }
 
   .Toastify__toast {
@@ -25,6 +23,7 @@ export const StyledToastContainer = styled(ToastContainer)`
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    width: 100%;
     min-height: unset;
     margin-block-end: 0.75rem;
     padding-block: 0.9rem 1rem;
@@ -37,6 +36,7 @@ export const StyledToastContainer = styled(ToastContainer)`
     font-size: var(--font-size-body-sm);
     font-weight: var(--font-weight-semibold);
     line-height: 1.5;
+    text-align: start;
     box-shadow: 0 12px 28px color-mix(in srgb, var(--ink-950) 10%, transparent);
     cursor: pointer;
     overflow: hidden;
@@ -46,40 +46,24 @@ export const StyledToastContainer = styled(ToastContainer)`
     background-color: var(--success-bg);
     border-color: color-mix(in srgb, var(--success) 30%, transparent);
     color: var(--success);
-
-    .toast-progress {
-      background-color: var(--success);
-    }
   }
 
   .Toastify__toast--error {
     background-color: var(--danger-bg);
     border-color: color-mix(in srgb, var(--danger) 30%, transparent);
     color: var(--danger);
-
-    .toast-progress {
-      background-color: var(--danger);
-    }
   }
 
   .Toastify__toast--warning {
     background-color: var(--warning-bg);
     border-color: color-mix(in srgb, var(--warning) 30%, transparent);
     color: var(--warning);
-
-    .toast-progress {
-      background-color: var(--warning);
-    }
   }
 
   .Toastify__toast--info {
     background-color: var(--info-bg);
     border-color: color-mix(in srgb, var(--info) 30%, transparent);
     color: var(--info);
-
-    .toast-progress {
-      background-color: var(--info);
-    }
   }
 
   .Toastify__toast-icon {
@@ -87,14 +71,6 @@ export const StyledToastContainer = styled(ToastContainer)`
     margin-inline-end: 0;
     flex-shrink: 0;
     color: currentColor;
-  }
-
-  .Toastify__toast-body {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    text-align: start;
   }
 
   .toast-close-btn {
@@ -127,14 +103,9 @@ export const StyledToastContainer = styled(ToastContainer)`
     }
   }
 
-  .Toastify__progress-bar--wrp {
+  .Toastify__progress-bar--wrp,
+  .Toastify__progress-bar {
     height: 3px;
-    background-color: color-mix(in srgb, currentColor 12%, transparent);
-  }
-
-  .toast-progress {
-    height: 3px;
-    background-color: var(--main-color);
   }
 
   @media (prefers-reduced-motion: reduce) {

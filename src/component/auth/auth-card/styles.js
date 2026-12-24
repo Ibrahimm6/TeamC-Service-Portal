@@ -74,12 +74,6 @@ export const AuthCardWrapper = styled.div`
     border-color: color-mix(in srgb, var(--danger) 25%, transparent);
   }
 
-  .alert-success {
-    background-color: var(--success-bg);
-    color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 25%, transparent);
-  }
-
   .card-body {
     width: 100%;
   }
