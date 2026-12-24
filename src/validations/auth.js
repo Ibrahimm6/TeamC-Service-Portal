@@ -1,9 +1,10 @@
 import * as Yup from "yup";
 
-const PHONE_ALLOWED_REGEX = /^[+\d\s()-]+$/;
+const PHONE_ALLOWED_REGEX = /^\+\d[\d\s]*$/;
 const UPPERCASE_REGEX = /[A-Z]/;
-const LOWERCASE_OR_SYMBOL_REGEX = /[a-z]|[^A-Za-z0-9]/;
+const LOWERCASE_REGEX = /[a-z]/;
 const DIGIT_REGEX = /\d/;
+const SPECIAL_CHAR_REGEX = /[^A-Za-z0-9]/;
 const OTP_REGEX = /^\d{6}$/;
 
 const isValidPhone = (value) => {
@@ -23,7 +24,9 @@ const getStrongPasswordField = (t) =>
     .required(t("validation.passwordRequired"))
     .min(8, t("validation.passwordMin", { min: 8 }))
     .matches(UPPERCASE_REGEX, t("validation.passwordUppercase"))
-    .matches(DIGIT_REGEX, t("validation.passwordNumber"));
+    .matches(LOWERCASE_REGEX, t("validation.passwordLowercase"))
+    .matches(DIGIT_REGEX, t("validation.passwordNumber"))
+    .matches(SPECIAL_CHAR_REGEX, t("validation.passwordSpecial"));
 
 const getOtpField = (t) =>
   Yup.string()
@@ -35,11 +38,14 @@ export const getPasswordStrength = (password = "") => {
     return { score: 0, levelKey: null, color: "var(--ink-200)" };
   }
 
-  let score = 0;
-  if (password.length >= 8) score += 1;
-  if (UPPERCASE_REGEX.test(password)) score += 1;
-  if (DIGIT_REGEX.test(password)) score += 1;
-  if (LOWERCASE_OR_SYMBOL_REGEX.test(password)) score += 1;
+  let passed = 0;
+  if (password.length >= 8) passed += 1;
+  if (UPPERCASE_REGEX.test(password)) passed += 1;
+  if (LOWERCASE_REGEX.test(password)) passed += 1;
+  if (DIGIT_REGEX.test(password)) passed += 1;
+  if (SPECIAL_CHAR_REGEX.test(password)) passed += 1;
+
+  const score = passed <= 1 ? 1 : passed === 2 ? 2 : passed === 5 ? 4 : 3;
 
   const levels = {
     1: { levelKey: "auth.passwordStrength.weak", color: "var(--danger)" },
