@@ -12,17 +12,27 @@ export const AttachmentsCardWrapper = styled(StepCard)`
     background-color: var(--surface-sand);
     border: 1.5px dashed var(--border-gold);
     border-radius: var(--radius-md);
+    cursor: pointer;
     transition:
       border-color 0.2s ease,
-      background-color 0.2s ease;
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
 
+    &:hover:not(.is-disabled),
     &.is-dragging {
       border-color: var(--main-color);
       background-color: var(--gold-100);
     }
 
+    &:focus-visible {
+      outline: 2px solid transparent;
+      border-color: var(--focus-border);
+      box-shadow: var(--focus-ring);
+    }
+
     &.is-disabled {
       opacity: 0.65;
+      cursor: not-allowed;
       pointer-events: none;
     }
   }

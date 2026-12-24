@@ -147,8 +147,8 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
                 </UserMenuWrapper>
               </>
             ) : (
-              <CustomBtn to={PathConstants.REGISTER} variant="primary">
-                {t("nav.register")}
+              <CustomBtn to={PathConstants.LOGIN} variant="primary">
+                {t("nav.login")}
               </CustomBtn>
             )}
           </ActionsGroup>
