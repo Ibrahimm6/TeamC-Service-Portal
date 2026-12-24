@@ -96,7 +96,7 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
             {activeUser ? (
               <>
                 <NotificationButton
-                  to={PathConstants.NOTIFICATIONS}
+                  //to={PathConstants.NOTIFICATIONS}
                   aria-label={t("nav.notifications")}
                 >
                   <Icon src={bellIcon} />

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const ActionBarWrapper = styled.div`
-  position: sticky;
+  /* position: sticky; */
   bottom: 0;
   z-index: 80;
   background-color: var(--surface);

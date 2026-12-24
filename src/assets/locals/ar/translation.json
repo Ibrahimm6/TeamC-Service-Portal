@@ -2,7 +2,8 @@
   "common": {
     "loading": "جاري التحميل...",
     "siteName": "مؤسسة الدندشي التعليمية",
-    "defaultDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية"
+    "defaultDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية",
+    "closeNotification": "إغلاق الإشعار"
   },
   "topBar": {
     "switchLanguage": "English"

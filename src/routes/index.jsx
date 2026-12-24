@@ -19,7 +19,6 @@ const routes = [
     element: <HomePage />,
   },
   { path: PathConstants.SERVICES, element: <ServicesPage /> },
-  { path: PathConstants.SERVICES, element: <ServicesPage /> },
   { path: PathConstants.SERVICE_DETAILS, element: <ServiceDetailsPage /> },
   {
     path: PathConstants.SERVICE_REQUEST,

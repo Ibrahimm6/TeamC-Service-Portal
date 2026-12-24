@@ -2,7 +2,8 @@
   "common": {
     "loading": "Loading...",
     "siteName": "Al Dandashi Educational Foundation",
-    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation",
+    "closeNotification": "Close notification"
   },
   "topBar": {
     "switchLanguage": "العربية"
