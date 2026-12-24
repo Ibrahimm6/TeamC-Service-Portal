@@ -38,7 +38,7 @@ export const Eyebrow = styled.p`
   font-family: var(--font-heading);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--ink-300);
+  color: var(--gold-400);
   line-height: 1.4;
 
   [dir="ltr"] & {

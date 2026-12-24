@@ -1,13 +1,22 @@
 export const getLocalStorage = (key) => {
+  try {
+    const value = localStorage.getItem(key);
+    if (value == null) return null;
     try {
-      const value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : null;
+      return JSON.parse(value);
     } catch {
-      return localStorage.getItem(key);
+      return value;
     }
-  };
-  
-  export const setLocalStorage = (key, value) => {
-    const serialized = typeof value === "string" ? value : JSON.stringify(value);
-    localStorage.setItem(key, serialized);
-  };
+  } catch {
+    return null;
+  }
+};
+
+export const setLocalStorage = (key, value) => {
+  const serialized = typeof value === "string" ? value : JSON.stringify(value);
+  localStorage.setItem(key, serialized);
+};
+
+export const removeLocalStorage = (key) => {
+  localStorage.removeItem(key);
+};
