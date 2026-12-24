@@ -12,6 +12,7 @@ import Avatar from "../common/avatar";
 import CustomBtn from "../common/custom-btn";
 import Icon from "../common/icon";
 import TopBar from "../top-bar";
+import { toast } from "react-toastify";
 import {
   ActionsGroup,
   ChevronIcon,
@@ -71,6 +72,9 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
   const handleLogoutClick = () => {
     setOpenPath(null);
     clearAuthToken();
+    toast.success(t("auth.logout.successMessage"), {
+      toastId: "logout-success",
+    });
     onLogout?.();
   };
 
@@ -96,7 +100,7 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
             {activeUser ? (
               <>
                 <NotificationButton
-                  to={PathConstants.NOTIFICATIONS}
+                  //to={PathConstants.NOTIFICATIONS}
                   aria-label={t("nav.notifications")}
                 >
                   <Icon src={bellIcon} />
@@ -143,14 +147,9 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
                 </UserMenuWrapper>
               </>
             ) : (
-              <>
-                <CustomBtn to={PathConstants.LOGIN} variant="ghost">
-                  {t("nav.login")}
-                </CustomBtn>
-                <CustomBtn to={PathConstants.REGISTER} variant="primary">
-                  {t("nav.register")}
-                </CustomBtn>
-              </>
+              <CustomBtn to={PathConstants.REGISTER} variant="primary">
+                {t("nav.register")}
+              </CustomBtn>
             )}
           </ActionsGroup>
         </HeaderContent>

@@ -1,6 +1,6 @@
 export const STATUS = {
-    PENDING: "Pending",
-    APPROVED: "Approved",
-    REJECTED: "Rejected",
-    MORE_INFO: "More info",
-  };
+  PENDING: "pending",
+  APPROVED: "approved",
+  REJECTED: "rejected",
+  MORE_INFO: "more_info",
+};

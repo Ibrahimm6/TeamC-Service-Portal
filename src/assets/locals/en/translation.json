@@ -2,7 +2,8 @@
   "common": {
     "loading": "Loading...",
     "siteName": "Al Dandashi Educational Foundation",
-    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation",
+    "closeNotification": "Close notification"
   },
   "topBar": {
     "switchLanguage": "العربية"
@@ -143,7 +144,8 @@
       "forgotPassword": "Forgot password?",
       "submit": "Log in",
       "footerText": "Don't have an account?",
-      "footerLink": "Create account now"
+      "footerLink": "Create account now",
+      "successMessage": "Logged in successfully."
     },
     "register": {
       "pageTitle": "Create account",
@@ -152,7 +154,8 @@
       "description": "Join the portal to submit and track your requests.",
       "passwordHint": "At least 8 characters, including a number and an uppercase letter",
       "acceptTerms": "I agree to the <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>",
-      "submit": "Create account"
+      "submit": "Create account",
+      "successMessage": "Account created successfully. A verification code has been sent to your email."
     },
     "verifyEmail": {
       "pageTitle": "Verify your email",
@@ -176,7 +179,8 @@
       "emailHint": "We'll send the code if the email is registered with us",
       "submit": "Send verification code",
       "footerText": "Remembered your password?",
-      "footerLink": "Back to log in"
+      "footerLink": "Back to log in",
+      "successMessage": "If this email is registered, a verification code has been sent."
     },
     "resetPassword": {
       "pageTitle": "Set a new password",
@@ -187,6 +191,9 @@
       "passwordHint": "At least 8 characters",
       "submit": "Save password",
       "successMessage": "Your password has been updated. You can log in now."
+    },
+    "logout": {
+      "successMessage": "Logged out successfully."
     }
   },
   "validation": {
@@ -212,5 +219,150 @@
     "approved": "Approved",
     "rejected": "Rejected",
     "moreInfo": "More info needed"
+  },
+  "services": {
+    "pageTitle": "Services Directory",
+    "pageDescription": "Browse all available online services at Al Dandashi Educational Foundation.",
+    "breadcrumbLabel": "Breadcrumb",
+    "title": "Services Directory",
+    "subtitle": "{{count}} online services available — choose what you need and start right away.",
+    "searchPlaceholder": "Search for a service...",
+    "categoriesLabel": "Categories",
+    "categories": {
+      "all": "All Services",
+      "educational": "Educational",
+      "financial": "Financial",
+      "documents": "Documents & Certificates",
+      "bookings": "Bookings"
+    },
+    "showingCount": "Showing {{count}} services",
+    "showingCountOne": "Showing 1 service",
+    "sortLabel": "Sort:",
+    "sort": {
+      "popular": "Most requested",
+      "fastest": "Fastest response",
+      "alphabetical": "Alphabetical"
+    },
+    "startRequest": "Start request",
+    "helpTitle": "Didn't find what you need?",
+    "helpDescription": "Our team is ready to assist and guide you to the right service.",
+    "contactUs": "Contact us",
+    "empty": "No services match your search.",
+    "resetFilters": "Show all services"
+  },
+  "serviceDetails": {
+    "pageTitle": "Service Details",
+    "pageDescription": "Review service details, eligibility criteria, and required documents before applying.",
+    "breadcrumbLabel": "Breadcrumb",
+    "tabsAriaLabel": "Service page sections",
+    "categoryLabels": {
+      "educational": "Educational service",
+      "financial": "Financial service",
+      "documents": "Documents & certificates",
+      "bookings": "Booking service"
+    },
+    "meta": {
+      "responseTime": "Response time",
+      "documents": "Documents",
+      "documentsOne": "1 document",
+      "documentsTwo": "2 documents",
+      "documentsCount": "{{count}} documents",
+      "audience": "Audience",
+      "deadline": "Deadline"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "eligibility": "Eligibility",
+      "documents": "What to prepare",
+      "responseTime": "Response time"
+    },
+    "sections": {
+      "overview": "Overview",
+      "eligibility": "Eligibility criteria",
+      "documents": "What you need to prepare",
+      "responseTime": "Expected response time"
+    },
+    "applyCard": {
+      "available": "Open for applications",
+      "unavailable": "Unavailable",
+      "title": "Ready to apply?",
+      "subtitle": "Less than 3 minutes to complete the request and attach documents.",
+      "responseTime": "Response time",
+      "fees": "Fees",
+      "applyButton": "Apply now",
+      "loginRequired": "Login required",
+      "unavailableTitle": "Service currently unavailable",
+      "unavailableSubtitle": "New requests cannot be submitted for this service right now. Please check back later."
+    },
+    "notFound": {
+      "pageTitle": "Service not found",
+      "title": "Service not found",
+      "description": "We couldn't find the requested service. The link may be incorrect.",
+      "backButton": "Back to services"
+    }
+  },
+  "fileChip": {
+    "download": "Download {{name}}",
+    "remove": "Remove {{name}}"
+  },
+  "serviceRequest": {
+    "pageTitle": "Submit a new request",
+    "pageDescription": "Complete your request details and attach supporting documents online.",
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbCurrent": "New request",
+    "title": "Submit a new request",
+    "subtitle": "All fields are optional — you can submit right away or add details and attachments.",
+    "optional": "Optional",
+    "selectedService": {
+      "title": "Selected service",
+      "change": "Change"
+    },
+    "details": {
+      "title": "Request details",
+      "placeholder": "Write your request details or any additional notes here...",
+      "maxLengthHint": "Maximum {{max}} characters."
+    },
+    "attachments": {
+      "title": "Attachments",
+      "dropTitle": "Drag & drop files here",
+      "dropHint": "Up to {{maxSize}} MB per file · Max {{maxFiles}} files · PDF, JPG, PNG, DOCX",
+      "browse": "Browse files",
+      "sizeKb": "{{size}} KB",
+      "sizeMb": "{{size}} MB",
+      "uploading": "Uploading... {{progress}}%",
+      "errors": {
+        "invalidType": "Unsupported file type (allowed: PDF, JPG, PNG, DOCX)",
+        "tooLarge": "File is larger than {{max}} MB",
+        "maxFiles": "Maximum limit reached ({{max}} files)"
+      }
+    },
+    "privacyNote": "Your data and attachments are stored securely and only accessible to authorized staff.",
+    "actionBar": {
+      "filesOne": "1 attachment",
+      "filesTwo": "2 attachments",
+      "filesCount": "{{count}} attachments",
+      "charsOne": "1 character",
+      "charsTwo": "2 characters",
+      "charsFew": "{{count}} characters",
+      "charsCount": "{{count}} characters",
+      "submit": "Submit request",
+      "cancel": "Cancel"
+    },
+    "successMessage": "Your request has been submitted successfully.",
+    "errors": {
+      "removeInvalidFiles": "Please remove the rejected files before submitting.",
+      "generic": "Something went wrong while submitting your request. Please try again."
+    },
+    "notFound": {
+      "pageTitle": "Service not found",
+      "title": "Service not found",
+      "description": "We couldn't find the requested service. The link may be incorrect."
+    },
+    "unavailable": {
+      "pageTitle": "Service unavailable",
+      "title": "Service currently unavailable",
+      "description": "New requests cannot be submitted for this service right now. Please check back later."
+    },
+    "backToServices": "Back to services"
   }
 }

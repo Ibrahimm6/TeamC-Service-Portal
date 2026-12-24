@@ -2,7 +2,8 @@
   "common": {
     "loading": "جاري التحميل...",
     "siteName": "مؤسسة الدندشي التعليمية",
-    "defaultDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية"
+    "defaultDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية",
+    "closeNotification": "إغلاق الإشعار"
   },
   "topBar": {
     "switchLanguage": "English"
@@ -143,7 +144,8 @@
       "forgotPassword": "نسيت كلمة المرور؟",
       "submit": "تسجيل الدخول",
       "footerText": "ليس لديك حساب؟",
-      "footerLink": "أنشئ حساباً الآن"
+      "footerLink": "أنشئ حساباً الآن",
+      "successMessage": "تم تسجيل الدخول بنجاح."
     },
     "register": {
       "pageTitle": "إنشاء حساب",
@@ -152,7 +154,8 @@
       "description": "انضم إلى البوابة لتقديم طلباتك ومتابعتها.",
       "passwordHint": "8 أحرف على الأقل، تتضمن رقماً وحرفاً كبيراً",
       "acceptTerms": "أوافق على <terms>الشروط والأحكام</terms> و<privacy>سياسة الخصوصية</privacy>",
-      "submit": "إنشاء الحساب"
+      "submit": "إنشاء الحساب",
+      "successMessage": "تم إنشاء حسابك بنجاح، وتم إرسال رمز التحقق إلى بريدك الإلكتروني."
     },
     "verifyEmail": {
       "pageTitle": "التحقق من البريد الإلكتروني",
@@ -176,7 +179,8 @@
       "emailHint": "سنرسل الرمز إن كان البريد مسجّلاً لدينا",
       "submit": "إرسال رمز التحقق",
       "footerText": "تذكّرت كلمة المرور؟",
-      "footerLink": "العودة لتسجيل الدخول"
+      "footerLink": "العودة لتسجيل الدخول",
+      "successMessage": "تم إرسال رمز التحقق إن كان البريد مسجّلاً لدينا."
     },
     "resetPassword": {
       "pageTitle": "تعيين كلمة مرور جديدة",
@@ -187,6 +191,9 @@
       "passwordHint": "8 أحرف على الأقل",
       "submit": "حفظ كلمة المرور",
       "successMessage": "تم تحديث كلمة المرور بنجاح، يمكنك تسجيل الدخول الآن."
+    },
+    "logout": {
+      "successMessage": "تم تسجيل الخروج بنجاح."
     }
   },
   "validation": {
@@ -212,5 +219,150 @@
     "approved": "مقبول",
     "rejected": "مرفوض",
     "moreInfo": "بحاجة إلى معلومات"
+  },
+  "services": {
+    "pageTitle": "دليل الخدمات",
+    "pageDescription": "تصفح جميع الخدمات الإلكترونية المتاحة في مؤسسة الدندشي التعليمية.",
+    "breadcrumbLabel": "مسار التنقل",
+    "title": "دليل الخدمات",
+    "subtitle": "{{count}} خدمات إلكترونية متاحة — اختر ما يناسبك وابدأ طلبك فوراً.",
+    "searchPlaceholder": "ابحث عن خدمة...",
+    "categoriesLabel": "الفئات",
+    "categories": {
+      "all": "جميع الخدمات",
+      "educational": "تعليمية",
+      "financial": "مالية",
+      "documents": "وثائق وشهادات",
+      "bookings": "حجوزات"
+    },
+    "showingCount": "عرض {{count}} خدمات",
+    "showingCountOne": "عرض خدمة واحدة",
+    "sortLabel": "ترتيب:",
+    "sort": {
+      "popular": "الأكثر طلباً",
+      "fastest": "الأسرع رداً",
+      "alphabetical": "أبجدياً"
+    },
+    "startRequest": "ابدأ الطلب",
+    "helpTitle": "لم تجد ما تبحث عنه؟",
+    "helpDescription": "فريقنا جاهز لمساعدتك وتوجيهك للخدمة المناسبة.",
+    "contactUs": "تواصل معنا",
+    "empty": "لم يتم العثور على خدمات مطابقة لبحثك.",
+    "resetFilters": "عرض جميع الخدمات"
+  },
+  "serviceDetails": {
+    "pageTitle": "تفاصيل الخدمة",
+    "pageDescription": "تعرّف على تفاصيل الخدمة وشروط الأهلية والمستندات المطلوبة قبل التقديم.",
+    "breadcrumbLabel": "مسار التنقل",
+    "tabsAriaLabel": "أقسام صفحة الخدمة",
+    "categoryLabels": {
+      "educational": "خدمة تعليمية",
+      "financial": "خدمة مالية",
+      "documents": "وثائق وشهادات",
+      "bookings": "خدمة حجوزات"
+    },
+    "meta": {
+      "responseTime": "مدة الاستجابة",
+      "documents": "المستندات",
+      "documentsOne": "مستند واحد",
+      "documentsTwo": "مستندان",
+      "documentsCount": "{{count}} مستندات",
+      "audience": "المستفيدون",
+      "deadline": "آخر موعد"
+    },
+    "tabs": {
+      "overview": "نظرة عامة",
+      "eligibility": "شروط الأهلية",
+      "documents": "ما الذي تحتاج تجهيزه",
+      "responseTime": "مدة الاستجابة"
+    },
+    "sections": {
+      "overview": "نظرة عامة",
+      "eligibility": "شروط الأهلية",
+      "documents": "ما الذي تحتاج تجهيزه",
+      "responseTime": "مدة الاستجابة المتوقعة"
+    },
+    "applyCard": {
+      "available": "التقديم متاح",
+      "unavailable": "غير متاحة",
+      "title": "جاهز للتقديم؟",
+      "subtitle": "أقل من 3 دقائق لتعبئة الطلب وإرفاق المستندات.",
+      "responseTime": "مدة الاستجابة",
+      "fees": "الرسوم",
+      "applyButton": "تقديم طلب",
+      "loginRequired": "يتطلب تسجيل الدخول",
+      "unavailableTitle": "الخدمة غير متاحة حالياً",
+      "unavailableSubtitle": "لا يمكن تقديم طلبات جديدة لهذه الخدمة في الوقت الحالي. يُرجى المحاولة لاحقاً."
+    },
+    "notFound": {
+      "pageTitle": "الخدمة غير موجودة",
+      "title": "الخدمة غير موجودة",
+      "description": "لم نتمكن من العثور على الخدمة المطلوبة، قد يكون الرابط غير صحيح.",
+      "backButton": "العودة لدليل الخدمات"
+    }
+  },
+  "fileChip": {
+    "download": "تحميل الملف {{name}}",
+    "remove": "حذف الملف {{name}}"
+  },
+  "serviceRequest": {
+    "pageTitle": "تقديم طلب جديد",
+    "pageDescription": "أكمل بيانات طلبك وأرفق المستندات الداعمة لإرساله إلكترونياً.",
+    "breadcrumbLabel": "مسار التنقل",
+    "breadcrumbCurrent": "تقديم طلب",
+    "title": "تقديم طلب جديد",
+    "subtitle": "جميع الحقول اختيارية — يمكنك إرسال الطلب مباشرة أو إضافة تفاصيل ومرفقات.",
+    "optional": "اختياري",
+    "selectedService": {
+      "title": "الخدمة المختارة",
+      "change": "تغيير"
+    },
+    "details": {
+      "title": "تفاصيل الطلب",
+      "placeholder": "اكتب تفاصيل طلبك أو أي ملاحظات إضافية هنا...",
+      "maxLengthHint": "الحد الأقصى للنص هو {{max}} حرف."
+    },
+    "attachments": {
+      "title": "المرفقات",
+      "dropTitle": "اسحب الملفات وأفلتها هنا",
+      "dropHint": "حتى {{maxSize}} ميغابايت للملف · {{maxFiles}} ملفات كحد أقصى · PDF, JPG, PNG, DOCX",
+      "browse": "تصفح الملفات",
+      "sizeKb": "{{size}} كيلوبايت",
+      "sizeMb": "{{size}} ميغابايت",
+      "uploading": "جارٍ الرفع... {{progress}}%",
+      "errors": {
+        "invalidType": "صيغة الملف غير مدعومة (المسموح: PDF, JPG, PNG, DOCX)",
+        "tooLarge": "الملف أكبر من {{max}} ميغابايت",
+        "maxFiles": "تم تجاوز الحد الأقصى ({{max}} ملفات)"
+      }
+    },
+    "privacyNote": "بياناتك ومرفقاتك محفوظة بشكل آمن ولا يطلع عليها إلا الموظفون المختصون.",
+    "actionBar": {
+      "filesOne": "مرفق واحد",
+      "filesTwo": "مرفقان",
+      "filesCount": "{{count}} مرفقات",
+      "charsOne": "حرف واحد",
+      "charsTwo": "حرفان",
+      "charsFew": "{{count}} أحرف",
+      "charsCount": "{{count}} حرفاً",
+      "submit": "إرسال الطلب",
+      "cancel": "إلغاء"
+    },
+    "successMessage": "تم إرسال طلبك بنجاح.",
+    "errors": {
+      "removeInvalidFiles": "يرجى حذف الملفات المرفوضة قبل إرسال الطلب.",
+      "generic": "حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى."
+    },
+    "notFound": {
+      "pageTitle": "الخدمة غير موجودة",
+      "title": "الخدمة غير موجودة",
+      "description": "لم نتمكن من العثور على الخدمة المطلوبة، قد يكون الرابط غير صحيح."
+    },
+    "unavailable": {
+      "pageTitle": "الخدمة غير متاحة",
+      "title": "الخدمة غير متاحة حالياً",
+      "description": "لا يمكن تقديم طلبات جديدة لهذه الخدمة في الوقت الحالي. يُرجى المحاولة لاحقاً."
+    },
+    "backToServices": "العودة لدليل الخدمات"
   }
 }

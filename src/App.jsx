@@ -1,15 +1,10 @@
 import { Route, Routes } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { AuthLayout } from "./component/auth";
+import AppToast from "./component/common/app-toast";
 import Layout from "./component/layout";
 import routes, { authRoutes } from "./routes";
 
 const App = () => {
-  const { i18n } = useTranslation();
-  const isArabic = i18n.language?.startsWith("ar");
-
   return (
     <>
       <Routes>
@@ -30,11 +25,7 @@ const App = () => {
         </Route>
       </Routes>
 
-      <ToastContainer
-        position={isArabic ? "top-left" : "top-right"}
-        rtl={isArabic}
-        autoClose={3000}
-      />
+      <AppToast />
     </>
   );
 };

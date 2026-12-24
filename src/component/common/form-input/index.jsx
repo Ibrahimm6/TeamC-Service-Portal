@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FiEyeOff } from "react-icons/fi";
 import eyeIcon from "../../../assets/icons/UI/eye.svg";
+import eyeOffIcon from "../../../assets/icons/UI/eye-off.svg";
 import Icon from "../icon";
 import { FormInputWrapper } from "./styles";
 
@@ -86,7 +86,7 @@ const FormInput = ({
             }
             onClick={() => setShowPassword((prev) => !prev)}
           >
-            {showPassword ? <FiEyeOff /> : <Icon src={eyeIcon} />}
+            {showPassword ? <Icon src={eyeOffIcon} /> : <Icon src={eyeIcon} />}
           </button>
         )}
       </div>

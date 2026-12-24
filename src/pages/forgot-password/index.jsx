@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
@@ -15,7 +16,6 @@ import { getForgotPasswordSchema } from "../../validations/auth";
 const ForgotPasswordPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [alert, setAlert] = useState(null);
 
   const validationSchema = useMemo(() => getForgotPasswordSchema(t), [t]);
 
@@ -25,17 +25,20 @@ const ForgotPasswordPage = () => {
     },
     validationSchema,
     onSubmit: async (values, { setSubmitting }) => {
-      setAlert(null);
-
       try {
-        // TODO: integrate forgot password endpoint later
+        // TODO: integrate forgot password endpoint later (use toast.warning on 429 resend_cooldown)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
+        toast.success(t("auth.forgotPassword.successMessage"), {
+          toastId: "forgot-password-success",
+        });
         navigate(PathConstants.RESET_PASSWORD, {
           state: { email: values.email.trim() },
         });
       } catch {
-        setAlert({ type: "danger", key: "auth.errors.generic" });
+        toast.error(t("auth.errors.generic"), {
+          toastId: "auth-generic-error",
+        });
       } finally {
         setSubmitting(false);
       }
@@ -53,8 +56,6 @@ const ForgotPasswordPage = () => {
         topContent={<StepIndicator current={1} total={2} />}
         title={t("auth.forgotPassword.title")}
         description={t("auth.forgotPassword.description")}
-        alertMessage={alert ? t(alert.key) : null}
-        alertType={alert?.type}
         footerText={t("auth.forgotPassword.footerText")}
         footerLinkText={t("auth.forgotPassword.footerLink")}
         footerLinkTo={PathConstants.LOGIN}
