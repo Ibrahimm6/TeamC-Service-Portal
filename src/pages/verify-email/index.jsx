@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import clockIcon from "../../assets/icons/UI/clock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
@@ -11,6 +10,7 @@ import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
 import OtpInput from "../../component/common/otp-input";
+import { errorToaster, successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
 import { getVerifyEmailSchema } from "../../validations/auth";
 import { AuthFooterActions, VerifyForm } from "./styles";
@@ -57,13 +57,13 @@ const VerifyEmailPage = () => {
         // TODO: integrate verify email endpoint later (show otp_invalid/expired/locked inline via setFieldError("code", ...))
         await new Promise((resolve) => setTimeout(resolve, 600));
 
-        toast.success(t("auth.verifyEmail.successMessage"), {
-          toastId: "verify-email-success",
+        successToaster(t("auth.verifyEmail.successMessage"), {
+          id: "verify-email-success",
         });
         navigate(PathConstants.LOGIN, { replace: true });
       } catch {
-        toast.error(t("auth.errors.generic"), {
-          toastId: "auth-generic-error",
+        errorToaster(t("auth.errors.generic"), {
+          id: "auth-generic-error",
         });
       } finally {
         setSubmitting(false);
@@ -83,15 +83,15 @@ const VerifyEmailPage = () => {
     setResendLoading(true);
 
     try {
-      // TODO: integrate resend OTP endpoint later (use toast.warning + sync secondsLeft on 429 resend_cooldown)
+      // TODO: integrate resend OTP endpoint later (use warningToaster + sync secondsLeft on 429 resend_cooldown)
       await new Promise((resolve) => setTimeout(resolve, 600));
       setSecondsLeft(RESEND_COOLDOWN);
-      toast.success(t("auth.verifyEmail.resendSuccess"), {
-        toastId: "verify-email-resend-success",
+      successToaster(t("auth.verifyEmail.resendSuccess"), {
+        id: "verify-email-resend-success",
       });
     } catch {
-      toast.error(t("auth.errors.generic"), {
-        toastId: "auth-generic-error",
+      errorToaster(t("auth.errors.generic"), {
+        id: "auth-generic-error",
       });
     } finally {
       setResendLoading(false);

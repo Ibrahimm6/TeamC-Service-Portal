@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { useFormik } from "formik";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import checkIcon from "../../assets/icons/UI/check.svg";
 import lockIcon from "../../assets/icons/UI/lock.svg";
@@ -14,6 +13,7 @@ import { AuthCard, AuthTabs, PasswordStrength } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
+import { errorToaster, successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
 import { getRegisterSchema } from "../../validations/auth";
 import { RegisterForm } from "./styles";
@@ -38,15 +38,15 @@ const RegisterPage = () => {
         // TODO: integrate auth register endpoint later (map 400/409 errors.fields inline via setErrors)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
-        toast.success(t("auth.register.successMessage"), {
-          toastId: "register-success",
+        successToaster(t("auth.register.successMessage"), {
+          id: "register-success",
         });
         navigate(PathConstants.VERIFY_EMAIL, {
           state: { email: values.email.trim() },
         });
       } catch {
-        toast.error(t("auth.errors.generic"), {
-          toastId: "auth-generic-error",
+        errorToaster(t("auth.errors.generic"), {
+          id: "auth-generic-error",
         });
       } finally {
         setSubmitting(false);

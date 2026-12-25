@@ -3,7 +3,8 @@
     "loading": "Loading...",
     "siteName": "Al Dandashi Educational Foundation",
     "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation",
-    "closeNotification": "Close notification"
+    "closeNotification": "Close notification",
+    "closeModal": "Close dialog"
   },
   "topBar": {
     "switchLanguage": "العربية"
@@ -343,10 +344,6 @@
       "filesOne": "1 attachment",
       "filesTwo": "2 attachments",
       "filesCount": "{{count}} attachments",
-      "charsOne": "1 character",
-      "charsTwo": "2 characters",
-      "charsFew": "{{count}} characters",
-      "charsCount": "{{count}} characters",
       "submit": "Submit request",
       "cancel": "Cancel"
     },
@@ -365,6 +362,18 @@
       "title": "Service currently unavailable",
       "description": "New requests cannot be submitted for this service right now. Please check back later."
     },
-    "backToServices": "Back to services"
+    "backToServices": "Back to services",
+    "successModal": {
+      "title": "Request submitted successfully",
+      "description": "We received your request for \"{{service}}\". Our team will review it and get back to you soon.",
+      "backToServices": "Back to services",
+      "backToHome": "Back to home"
+    },
+    "cancelModal": {
+      "title": "Discard changes?",
+      "description": "You have unsent details or attachments. If you leave now, they will be lost.",
+      "confirm": "Yes, leave page",
+      "keepEditing": "Keep editing"
+    }
   }
 }

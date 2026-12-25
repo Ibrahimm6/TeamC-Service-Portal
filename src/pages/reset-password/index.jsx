@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { useFormik } from "formik";
 import { Trans, useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import lockIcon from "../../assets/icons/UI/lock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
@@ -10,6 +9,7 @@ import { AuthCard, AuthForm, StepIndicator } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import OtpInput from "../../component/common/otp-input";
+import { errorToaster, successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
 import { getResetPasswordSchema } from "../../validations/auth";
 
@@ -38,13 +38,13 @@ const ResetPasswordPage = () => {
         // TODO: integrate reset password endpoint later (show otp_invalid/expired/locked & field errors inline)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
-        toast.success(t("auth.resetPassword.successMessage"), {
-          toastId: "reset-password-success",
+        successToaster(t("auth.resetPassword.successMessage"), {
+          id: "reset-password-success",
         });
         navigate(PathConstants.LOGIN, { replace: true });
       } catch {
-        toast.error(t("auth.errors.generic"), {
-          toastId: "auth-generic-error",
+        errorToaster(t("auth.errors.generic"), {
+          id: "auth-generic-error",
         });
       } finally {
         setSubmitting(false);

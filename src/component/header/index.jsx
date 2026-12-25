@@ -12,7 +12,7 @@ import Avatar from "../common/avatar";
 import CustomBtn from "../common/custom-btn";
 import Icon from "../common/icon";
 import TopBar from "../top-bar";
-import { toast } from "react-toastify";
+import { successToaster } from "../../helpers/toaster";
 import {
   ActionsGroup,
   ChevronIcon,
@@ -72,8 +72,8 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
   const handleLogoutClick = () => {
     setOpenPath(null);
     clearAuthToken();
-    toast.success(t("auth.logout.successMessage"), {
-      toastId: "logout-success",
+    successToaster(t("auth.logout.successMessage"), {
+      id: "logout-success",
     });
     onLogout?.();
   };

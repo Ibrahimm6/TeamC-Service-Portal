@@ -3,7 +3,8 @@
     "loading": "جاري التحميل...",
     "siteName": "مؤسسة الدندشي التعليمية",
     "defaultDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية",
-    "closeNotification": "إغلاق الإشعار"
+    "closeNotification": "إغلاق الإشعار",
+    "closeModal": "إغلاق النافذة"
   },
   "topBar": {
     "switchLanguage": "English"
@@ -343,10 +344,6 @@
       "filesOne": "مرفق واحد",
       "filesTwo": "مرفقان",
       "filesCount": "{{count}} مرفقات",
-      "charsOne": "حرف واحد",
-      "charsTwo": "حرفان",
-      "charsFew": "{{count}} أحرف",
-      "charsCount": "{{count}} حرفاً",
       "submit": "إرسال الطلب",
       "cancel": "إلغاء"
     },
@@ -365,6 +362,18 @@
       "title": "الخدمة غير متاحة حالياً",
       "description": "لا يمكن تقديم طلبات جديدة لهذه الخدمة في الوقت الحالي. يُرجى المحاولة لاحقاً."
     },
-    "backToServices": "العودة لدليل الخدمات"
+    "backToServices": "العودة لدليل الخدمات",
+    "successModal": {
+      "title": "تم إرسال طلبك بنجاح",
+      "description": "استلمنا طلبك لخدمة «{{service}}»، وسيقوم الفريق المختص بمراجعته والرد عليك قريباً.",
+      "backToServices": "العودة لدليل الخدمات",
+      "backToHome": "العودة للرئيسية"
+    },
+    "cancelModal": {
+      "title": "تجاهل التغييرات؟",
+      "description": "لديك تفاصيل أو مرفقات غير مرسلة. إذا غادرت الآن سيتم فقدانها.",
+      "confirm": "نعم، مغادرة الصفحة",
+      "keepEditing": "متابعة التعديل"
+    }
   }
 }
