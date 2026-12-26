@@ -29,6 +29,20 @@ const RequestAttachments = ({
   const inputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
 
+  const openFilePicker = () => {
+    if (!disabled) {
+      inputRef.current?.click();
+    }
+  };
+
+  const handleDropzoneKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openFilePicker();
+    }
+  };
+
   const handleDragOver = (event) => {
     event.preventDefault();
     if (!disabled) setIsDragging(true);
@@ -78,10 +92,27 @@ const RequestAttachments = ({
         <span className="optional-badge">{t("serviceRequest.optional")}</span>
       </div>
 
+      <input
+        ref={inputRef}
+        type="file"
+        className="file-input"
+        accept={ACCEPTED_FILES}
+        multiple
+        onChange={handleFileChange}
+        disabled={disabled}
+        aria-label={t("serviceRequest.attachments.browse")}
+      />
+
       <div
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
+        aria-label={t("serviceRequest.attachments.browse")}
         className={`dropzone ${isDragging ? "is-dragging" : ""} ${
           disabled ? "is-disabled" : ""
         }`}
+        onClick={openFilePicker}
+        onKeyDown={handleDropzoneKeyDown}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -104,22 +135,14 @@ const RequestAttachments = ({
           </div>
         </div>
 
-        <input
-          ref={inputRef}
-          type="file"
-          className="file-input"
-          accept={ACCEPTED_FILES}
-          multiple
-          onChange={handleFileChange}
-          disabled={disabled}
-          aria-label={t("serviceRequest.attachments.browse")}
-        />
-
         <CustomBtn
           type="button"
           variant="secondary"
           disabled={disabled}
-          onClick={() => inputRef.current?.click()}
+          onClick={(event) => {
+            event.stopPropagation();
+            openFilePicker();
+          }}
         >
           {t("serviceRequest.attachments.browse")}
         </CustomBtn>
