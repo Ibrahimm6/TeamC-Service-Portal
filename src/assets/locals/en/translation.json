@@ -366,6 +366,7 @@
     "successModal": {
       "title": "Request submitted successfully",
       "description": "We received your request for \"{{service}}\". Our team will review it and get back to you soon.",
+      "viewMyRequests": "View my requests",
       "backToServices": "Back to services",
       "backToHome": "Back to home"
     },
@@ -374,6 +375,60 @@
       "description": "You have unsent details or attachments. If you leave now, they will be lost.",
       "confirm": "Yes, leave page",
       "keepEditing": "Keep editing"
+    }
+  },
+  "myRequests": {
+    "pageTitle": "My requests",
+    "pageDescription": "Track the status of all your submitted requests at Al Dandashi Educational Foundation.",
+    "eyebrow": "My dashboard",
+    "title": "My requests",
+    "newRequest": "New request",
+    "stats": {
+      "ariaLabel": "Requests summary",
+      "total": "Total requests",
+      "pending": "Pending",
+      "moreInfo": "More info needed",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "tabs": {
+      "ariaLabel": "Filter requests by status",
+      "all": "All",
+      "pending": "Pending",
+      "moreInfo": "More info needed",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "searchPlaceholder": "Search by ID",
+    "sortAriaLabel": "Sort requests",
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest"
+    },
+    "columns": {
+      "request": "Request",
+      "submitted": "Submitted",
+      "lastUpdate": "Last update",
+      "status": "Status"
+    },
+    "replyNeeded": "Reply needed",
+    "viewDetails": "View details for request {{code}}",
+    "pagination": {
+      "ariaLabel": "Requests pagination",
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}"
+    },
+    "empty": {
+      "title": "No requests yet",
+      "description": "You haven't submitted any requests yet. Browse the services directory and choose the right service to submit your first request.",
+      "cta": "Browse services"
+    },
+    "noResults": {
+      "title": "No matching requests",
+      "description": "Try changing the filter or searching for another request ID.",
+      "reset": "Show all requests"
     }
   }
 }

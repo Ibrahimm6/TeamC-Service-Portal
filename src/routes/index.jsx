@@ -12,6 +12,7 @@ const ResetPasswordPage = React.lazy(() => import("../pages/reset-password"));
 const ServicesPage = React.lazy(() => import("../pages/services"));
 const ServiceDetailsPage = React.lazy(() => import("../pages/service-details"));
 const ServiceRequestPage = React.lazy(() => import("../pages/service-request"));
+const MyRequestsPage = React.lazy(() => import("../pages/my-requests"));
 
 const routes = [
   {
@@ -25,6 +26,14 @@ const routes = [
     element: (
       <ProtectedRoute>
         <ServiceRequestPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: PathConstants.MY_REQUESTS,
+    element: (
+      <ProtectedRoute>
+        <MyRequestsPage />
       </ProtectedRoute>
     ),
   },

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
@@ -14,30 +14,70 @@ import PathConstants from "../../routes/pathConstants";
 import { CatalogueSection, PageHeader } from "./styles";
 
 const CONTACT_EMAIL = "info@aldandashi.org";
+const VALID_CATEGORIES = new Set(SERVICE_CATEGORIES.map((item) => item.key));
+const VALID_SORTS = new Set(["popular", "fastest", "alphabetical"]);
 
 const ServicesPage = () => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "ar";
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [sortBy, setSortBy] = useState("popular");
+  const rawCategory = searchParams.get("category");
+  const selectedCategory = VALID_CATEGORIES.has(rawCategory)
+    ? rawCategory
+    : "all";
 
   const searchQuery = searchParams.get("search") || "";
 
+  const rawSort = searchParams.get("sort");
+  const sortBy = VALID_SORTS.has(rawSort) ? rawSort : "popular";
+
+  const updateParams = (updates, { replace = false } = {}) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+
+        Object.entries(updates).forEach(([key, value]) => {
+          if (value === null || value === undefined || value === "") {
+            next.delete(key);
+          } else {
+            next.set(key, String(value));
+          }
+        });
+
+        return next;
+      },
+      { replace },
+    );
+  };
+
+  const handleCategoryChange = (category) => {
+    updateParams({
+      category: category === "all" ? null : category,
+    });
+  };
+
   const handleSearchChange = (event) => {
-    const value = event.target.value;
-    if (value) {
-      setSearchParams({ search: value }, { replace: true });
-    } else {
-      setSearchParams({}, { replace: true });
-    }
+    updateParams(
+      {
+        search: event.target.value || null,
+      },
+      { replace: true },
+    );
+  };
+
+  const handleSortChange = (value) => {
+    updateParams({
+      sort: value === "popular" ? null : value,
+    });
   };
 
   const handleResetFilters = () => {
-    setSelectedCategory("all");
-    setSortBy("popular");
-    setSearchParams({}, { replace: true });
+    updateParams({
+      category: null,
+      search: null,
+      sort: null,
+    });
   };
 
   const categoryCounts = useMemo(() => {
@@ -132,7 +172,7 @@ const ServicesPage = () => {
                   className={`category-btn ${
                     selectedCategory === category.key ? "active" : ""
                   }`}
-                  onClick={() => setSelectedCategory(category.key)}
+                  onClick={() => handleCategoryChange(category.key)}
                 >
                   <span>{t(category.labelKey)}</span>
                   <span className="count">
@@ -164,7 +204,7 @@ const ServicesPage = () => {
                 <select
                   id="services-sort"
                   value={sortBy}
-                  onChange={(event) => setSortBy(event.target.value)}
+                  onChange={(event) => handleSortChange(event.target.value)}
                 >
                   <option value="popular">{t("services.sort.popular")}</option>
                   <option value="fastest">{t("services.sort.fastest")}</option>

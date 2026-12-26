@@ -200,14 +200,14 @@ const ServiceRequestPage = () => {
     navigate(detailsPath);
   };
 
+  const handleGoToMyRequests = () => {
+    setIsSuccessModalOpen(false);
+    navigate(PathConstants.MY_REQUESTS, { replace: true });
+  };
+
   const handleGoToServices = () => {
     setIsSuccessModalOpen(false);
     navigate(PathConstants.SERVICES, { replace: true });
-  };
-
-  const handleGoToHome = () => {
-    setIsSuccessModalOpen(false);
-    navigate(PathConstants.HOME, { replace: true });
   };
 
   return (
@@ -270,11 +270,10 @@ const ServiceRequestPage = () => {
         description={t("serviceRequest.successModal.description", {
           service: service.title[lang],
         })}
-        // TODO: once PathConstants.MY_REQUESTS is implemented, make it the primary action
-        confirmLabel={t("serviceRequest.successModal.backToServices")}
-        onConfirm={handleGoToServices}
-        cancelLabel={t("serviceRequest.successModal.backToHome")}
-        onCancel={handleGoToHome}
+        confirmLabel={t("serviceRequest.successModal.viewMyRequests")}
+        onConfirm={handleGoToMyRequests}
+        cancelLabel={t("serviceRequest.successModal.backToServices")}
+        onCancel={handleGoToServices}
         closeOnBackdrop={false}
         closeOnEsc={false}
         showCloseButton={false}
