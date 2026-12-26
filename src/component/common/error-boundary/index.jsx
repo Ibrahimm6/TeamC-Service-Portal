@@ -61,8 +61,9 @@ class ErrorBoundaryInner extends Component {
     const isOffline =
       typeof navigator !== "undefined" && navigator.onLine === false;
 
+    if (isOffline) return;
     // React.lazy caches rejected imports, so chunk failures need a full reload
-    if (isChunkLoadError(this.state.error) || isOffline) {
+    if (isChunkLoadError(this.state.error)) {
       window.location.reload();
       return;
     }

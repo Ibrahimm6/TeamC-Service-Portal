@@ -1,4 +1,6 @@
-import React from "react";
+import React, { Suspense } from "react";
+import ErrorBoundary from "../component/common/error-boundary";
+import MainLoader from "../component/main-loader";
 import GuestRoute from "./GuestRoute";
 import PathConstants from "./pathConstants";
 import ProtectedRoute from "./ProtectedRoute";
@@ -33,7 +35,11 @@ const routes = [
     path: PathConstants.MY_REQUESTS,
     element: (
       <ProtectedRoute>
-        <MyRequestsPage />
+        <ErrorBoundary>
+          <Suspense fallback={<MainLoader fullScreen />}>
+            <MyRequestsPage />
+          </Suspense>
+        </ErrorBoundary>
       </ProtectedRoute>
     ),
   },
