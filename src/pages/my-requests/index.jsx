@@ -7,6 +7,7 @@ import CustomBtn from "../../component/common/custom-btn";
 import Icon from "../../component/common/icon";
 import {
   RequestsEmpty,
+  RequestsSkeleton,
   RequestsStats,
   RequestsTable,
 } from "../../component/my-requests";
@@ -22,8 +23,9 @@ const MyRequestsPage = () => {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // TODO: replace with API response once the requests endpoint is ready
+  // TODO: replace with API response and loading state once the requests endpoint is ready
   const allRequests = REQUESTS;
+  const isLoading = false;
 
   const rawStatus = searchParams.get("status");
   const activeStatus = VALID_STATUSES.has(rawStatus) ? rawStatus : "all";
@@ -168,7 +170,9 @@ const MyRequestsPage = () => {
           </CustomBtn>
         </header>
 
-        {hasRequests ? (
+        {isLoading ? (
+          <RequestsSkeleton />
+        ) : hasRequests ? (
           <>
             <RequestsStats counts={counts} />
 
