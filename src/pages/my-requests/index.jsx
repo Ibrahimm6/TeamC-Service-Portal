@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import plusIcon from "../../assets/icons/UI/plus.svg";
@@ -7,25 +7,42 @@ import CustomBtn from "../../component/common/custom-btn";
 import Icon from "../../component/common/icon";
 import {
   RequestsEmpty,
+  RequestsError,
   RequestsSkeleton,
   RequestsStats,
   RequestsTable,
 } from "../../component/my-requests";
 import { STATUS } from "../../constants/statuses";
 import { REQUESTS, REQUESTS_PAGE_SIZE } from "../../data/request";
+import useOnlineStatus from "../../helpers/useOnlineStatus";
 import PathConstants from "../../routes/pathConstants";
 import { MyRequestsSection } from "./styles";
 
 const VALID_STATUSES = new Set(["all", ...Object.values(STATUS)]);
 const VALID_SORTS = new Set(["newest", "oldest"]);
+const RETRY_DELAY_MS = 600;
 
 const MyRequestsPage = () => {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const isOnline = useOnlineStatus();
 
-  // TODO: replace with API response and loading state once the requests endpoint is ready
-  const allRequests = REQUESTS;
-  const isLoading = false;
+  // TODO: replace with GET(environment.requests, { silentError: true, signal }) once API is ready
+  const [allRequests, setAllRequests] = useState(() =>
+    isOnline ? REQUESTS : [],
+  );
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(() => !isOnline);
+  const retryTimerRef = useRef(null);
+
+  useEffect(
+    () => () => {
+      if (retryTimerRef.current) {
+        clearTimeout(retryTimerRef.current);
+      }
+    },
+    [],
+  );
 
   const rawStatus = searchParams.get("status");
   const activeStatus = VALID_STATUSES.has(rawStatus) ? rawStatus : "all";
@@ -144,6 +161,27 @@ const MyRequestsPage = () => {
     });
   };
 
+  const handleRetry = () => {
+    if (isLoading) return;
+
+    setIsLoading(true);
+    setIsError(false);
+
+    // Read navigator.onLine inside the timer to avoid stale closure values during the delay
+    retryTimerRef.current = setTimeout(() => {
+      const onlineNow =
+        typeof navigator === "undefined" ? true : navigator.onLine;
+
+      if (!onlineNow) {
+        setIsError(true);
+      } else {
+        setAllRequests(REQUESTS);
+      }
+
+      setIsLoading(false);
+    }, RETRY_DELAY_MS);
+  };
+
   const hasRequests = allRequests.length > 0;
 
   return (
@@ -172,6 +210,8 @@ const MyRequestsPage = () => {
 
         {isLoading ? (
           <RequestsSkeleton />
+        ) : isError ? (
+          <RequestsError onRetry={handleRetry} />
         ) : hasRequests ? (
           <>
             <RequestsStats counts={counts} />

@@ -1,14 +1,21 @@
 import { Suspense } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import ScrollToTop from "../../helpers/scroll-to-top";
+import ErrorBoundary from "../common/error-boundary";
 import MainLoader from "../main-loader";
 
 const Layout = () => {
+  const { pathname } = useLocation();
+
   return (
-    <Suspense fallback={<MainLoader fullScreen />}>
+    <>
       <ScrollToTop />
-      <Outlet />
-    </Suspense>
+      <ErrorBoundary resetKey={pathname}>
+        <Suspense fallback={<MainLoader fullScreen />}>
+          <Outlet />
+        </Suspense>
+      </ErrorBoundary>
+    </>
   );
 };
 

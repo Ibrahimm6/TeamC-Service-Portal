@@ -1,7 +1,18 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import motifFan from "../../../assets/brand/motif-fan.svg";
 
-export const EmptyCard = styled.section`
+const badgeVariants = {
+  default: css`
+    background-color: var(--secondary-color);
+    color: var(--gold-300);
+  `,
+  danger: css`
+    background-color: var(--danger-bg);
+    color: var(--danger);
+  `,
+};
+
+export const CardWrapper = styled.section`
   position: relative;
   overflow: hidden;
   display: flex;
@@ -50,9 +61,8 @@ export const EmptyCard = styled.section`
     width: 4.25rem;
     height: 4.25rem;
     border-radius: 50%;
-    background-color: var(--secondary-color);
-    color: var(--gold-300);
     flex-shrink: 0;
+    ${({ $variant }) => badgeVariants[$variant] || badgeVariants.default}
   }
 
   .title {
@@ -81,15 +91,5 @@ export const EmptyCard = styled.section`
     position: relative;
     z-index: 1;
     margin-block-start: 1.75rem;
-  }
-
-  .arrow {
-    display: inline-flex;
-    align-items: center;
-    font-size: 1rem;
-
-    [dir="rtl"] & {
-      transform: scaleX(-1);
-    }
   }
 `;

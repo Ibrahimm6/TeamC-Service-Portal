@@ -4,7 +4,13 @@
     "siteName": "Al Dandashi Educational Foundation",
     "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation",
     "closeNotification": "Close notification",
-    "closeModal": "Close dialog"
+    "closeModal": "Close dialog",
+    "retry": "Try again",
+    "errorBoundary": {
+      "title": "Couldn't load page",
+      "description": "An unexpected error occurred or your internet connection dropped. Try reloading the page.",
+      "reload": "Try again"
+    }
   },
   "topBar": {
     "switchLanguage": "العربية"
@@ -429,6 +435,11 @@
       "title": "No matching requests",
       "description": "Try changing the filter or searching for another request ID.",
       "reset": "Show all requests"
+    },
+    "error": {
+      "title": "Couldn't load requests",
+      "description": "An error occurred while connecting to the server. Check your internet connection and try again.",
+      "retry": "Try again"
     }
   }
 }

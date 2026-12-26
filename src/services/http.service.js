@@ -10,8 +10,12 @@ import { getLocalStorage } from "../helpers/local-storage";
 import PathConstants from "../routes/pathConstants";
 import { handleError } from "./error.service";
 
+const REQUEST_TIMEOUT_MS = 30000;
+const UPLOAD_TIMEOUT_MS = 60000;
+
 const apiClient = axios.create({
   baseURL: environment.API_URL,
+  timeout: REQUEST_TIMEOUT_MS,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -21,6 +25,7 @@ const apiClient = axios.create({
 // Separate bare client for refresh to avoid interceptor loops
 const refreshClient = axios.create({
   baseURL: environment.API_URL,
+  timeout: REQUEST_TIMEOUT_MS,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -61,6 +66,9 @@ apiClient.interceptors.request.use((config) => {
   // Let the browser set multipart/form-data boundary automatically on file uploads
   if (config.data instanceof FormData) {
     delete config.headers["Content-Type"];
+    if (config.timeout === undefined || config.timeout === REQUEST_TIMEOUT_MS) {
+      config.timeout = UPLOAD_TIMEOUT_MS;
+    }
   }
 
   return config;
@@ -155,14 +163,22 @@ const executeRequest = async (requestFn, config = {}) => {
       data: response.data,
     };
   } catch (error) {
-    if (!error?._handled) {
+    const isCanceled = axios.isCancel(error);
+    const isTimeout = error?.code === "ECONNABORTED";
+    const isNetworkError = !error?.response && !isCanceled;
+
+    if (!error?._handled && !isCanceled) {
       handleError(error?.response, {
         silentError: Boolean(config.silentError),
       });
     }
+
     return {
       status: error?.response?.status,
       data: error?.response?.data,
+      isNetworkError,
+      isTimeout,
+      isCanceled,
     };
   }
 };
