@@ -11,9 +11,10 @@ import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
 import Toggle from "../../component/common/toggle";
-import { setAuthToken } from "../../helpers/authStorage";
+import { getApiErrorMessage, mapApiFieldErrors } from "../../helpers/apiErrors";
 import { errorToaster, successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
+import { login } from "../../services/auth/auth.service";
 import { getLoginSchema } from "../../validations/auth";
 import { LoginForm } from "./styles";
 
@@ -21,7 +22,6 @@ const LoginPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  // Kept for persistent inline errors (401 invalid credentials, 403 unverified/deactivated)
   const [alert, setAlert] = useState(null);
 
   const validationSchema = useMemo(() => getLoginSchema(t), [t]);
@@ -33,25 +33,55 @@ const LoginPage = () => {
       rememberMe: true,
     },
     validationSchema,
-    onSubmit: async (values, { setSubmitting }) => {
+    onSubmit: async (values, { setSubmitting, setErrors }) => {
       setAlert(null);
 
       try {
-        // TODO: integrate auth login endpoint later (setAlert on 401/403 inline errors)
-        await new Promise((resolve) => setTimeout(resolve, 600));
+        const response = await login(
+          {
+            email: values.email.trim(),
+            password: values.password,
+          },
+          values.rememberMe,
+        );
 
-        const from = location.state?.from;
-        const redirectTo = from
-          ? `${from.pathname}${from.search || ""}${from.hash || ""}`
-          : PathConstants.HOME;
+        if (response.status === 200) {
+          const from = location.state?.from;
+          const redirectTo = from
+            ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+            : PathConstants.HOME;
 
-        setAuthToken("mock-token", values.rememberMe);
-        successToaster(t("auth.login.successMessage"), {
-          id: "login-success",
-        });
-        navigate(redirectTo, { replace: true });
-      } catch {
-        errorToaster(t("auth.errors.generic"), {
+          successToaster(
+            response.data?.message || t("auth.login.successMessage"),
+            { id: "login-success" },
+          );
+          navigate(redirectTo, { replace: true });
+          return;
+        }
+
+        if (response.isCanceled) return;
+
+        if (response.isNetworkError) {
+          errorToaster(t("auth.errors.network"), { id: "auth-network-error" });
+          return;
+        }
+
+        if (response.status === 400) {
+          const { fieldErrors, hasFieldErrors } = mapApiFieldErrors(response);
+          if (hasFieldErrors) {
+            setErrors(fieldErrors);
+            return;
+          }
+          setAlert(getApiErrorMessage(response, t("auth.errors.generic")));
+          return;
+        }
+
+        if (response.status === 401 || response.status === 403) {
+          setAlert(getApiErrorMessage(response, t("auth.errors.generic")));
+          return;
+        }
+
+        errorToaster(getApiErrorMessage(response, t("auth.errors.generic")), {
           id: "auth-generic-error",
         });
       } finally {
@@ -71,7 +101,7 @@ const LoginPage = () => {
         topContent={<AuthTabs active="login" />}
         title={t("auth.login.title")}
         description={t("auth.login.description")}
-        alertMessage={alert ? t(alert.key) : null}
+        alertMessage={alert}
         footerText={t("auth.login.footerText")}
         footerLinkText={t("auth.login.footerLink")}
         footerLinkTo={PathConstants.REGISTER}

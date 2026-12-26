@@ -94,7 +94,7 @@ const FormInput = ({
       <div className="field-message">
         {error ? (
           <p id={errorId} className="error-message" role="alert">
-            {error}
+            <bdi dir="auto">{error}</bdi>
           </p>
         ) : (
           helperText && (

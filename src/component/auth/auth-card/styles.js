@@ -57,6 +57,9 @@ export const AuthCardWrapper = styled.div`
   }
 
   .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
     margin-block-end: 1.5rem;
     padding-block: 0.75rem;
     padding-inline: 1rem;
@@ -66,6 +69,16 @@ export const AuthCardWrapper = styled.div`
     font-size: var(--font-size-body-sm);
     line-height: 1.5;
     text-align: start;
+  }
+
+  .alert-icon {
+    margin-block-start: 0.125rem;
+    flex-shrink: 0;
+  }
+
+  .alert-text {
+    flex: 1;
+    min-width: 0;
   }
 
   .alert-danger {

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import alertIcon from "../../../assets/icons/UI/alert.svg";
+import Icon from "../../common/icon";
 import { AuthCardWrapper } from "./styles";
 
 const AuthCard = ({
@@ -17,7 +19,7 @@ const AuthCard = ({
   children,
 }) => {
   const hasDefaultFooter = Boolean(
-    footerText || (footerLinkText && footerLinkTo)
+    footerText || (footerLinkText && footerLinkTo),
   );
 
   return (
@@ -38,7 +40,10 @@ const AuthCard = ({
 
       {alertMessage && (
         <div role="alert" className={`alert alert-${alertType}`}>
-          {alertMessage}
+          <Icon src={alertIcon} size="1.125rem" className="alert-icon" />
+          <bdi dir="auto" className="alert-text">
+            {alertMessage}
+          </bdi>
         </div>
       )}
 

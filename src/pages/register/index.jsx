@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -13,14 +13,26 @@ import { AuthCard, AuthTabs, PasswordStrength } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
-import { errorToaster, successToaster } from "../../helpers/toaster";
+import { getApiErrorMessage, mapApiFieldErrors } from "../../helpers/apiErrors";
+import {
+  errorToaster,
+  successToaster,
+  warningToaster,
+} from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
+import { register } from "../../services/auth/auth.service";
 import { getRegisterSchema } from "../../validations/auth";
 import { RegisterForm } from "./styles";
+
+const REGISTER_FIELD_MAP = {
+  full_name: "fullName",
+  password_confirm: "confirmPassword",
+};
 
 const RegisterPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [alert, setAlert] = useState(null);
 
   const validationSchema = useMemo(() => getRegisterSchema(t), [t]);
 
@@ -30,22 +42,63 @@ const RegisterPage = () => {
       email: "",
       phone: "",
       password: "",
+      confirmPassword: "",
       acceptTerms: false,
     },
     validationSchema,
-    onSubmit: async (values, { setSubmitting }) => {
-      try {
-        // TODO: integrate auth register endpoint later (map 400/409 errors.fields inline via setErrors)
-        await new Promise((resolve) => setTimeout(resolve, 600));
+    onSubmit: async (values, { setSubmitting, setErrors }) => {
+      setAlert(null);
 
-        successToaster(t("auth.register.successMessage"), {
-          id: "register-success",
+      try {
+        const email = values.email.trim();
+        const response = await register({
+          full_name: values.fullName.trim(),
+          email,
+          phone: values.phone.trim(),
+          password: values.password,
+          password_confirm: values.confirmPassword,
         });
-        navigate(PathConstants.VERIFY_EMAIL, {
-          state: { email: values.email.trim() },
-        });
-      } catch {
-        errorToaster(t("auth.errors.generic"), {
+
+        if (response.status === 201) {
+          successToaster(
+            response.data?.message || t("auth.register.successMessage"),
+            { id: "register-success" },
+          );
+          navigate(PathConstants.VERIFY_EMAIL, {
+            state: { email },
+          });
+          return;
+        }
+
+        if (response.isCanceled) return;
+
+        if (response.isNetworkError) {
+          errorToaster(t("auth.errors.network"), { id: "auth-network-error" });
+          return;
+        }
+
+        if (response.status === 400 || response.status === 409) {
+          const { fieldErrors, hasFieldErrors } = mapApiFieldErrors(
+            response,
+            REGISTER_FIELD_MAP,
+          );
+          if (hasFieldErrors) {
+            setErrors(fieldErrors);
+            return;
+          }
+          setAlert(getApiErrorMessage(response, t("auth.errors.generic")));
+          return;
+        }
+
+        if (response.status === 429) {
+          warningToaster(
+            getApiErrorMessage(response, t("auth.errors.generic")),
+            { id: "register-cooldown" },
+          );
+          return;
+        }
+
+        errorToaster(getApiErrorMessage(response, t("auth.errors.generic")), {
           id: "auth-generic-error",
         });
       } finally {
@@ -68,6 +121,7 @@ const RegisterPage = () => {
         topContent={<AuthTabs active="register" />}
         title={t("auth.register.title")}
         description={t("auth.register.description")}
+        alertMessage={alert}
       >
         <RegisterForm onSubmit={formik.handleSubmit} noValidate>
           <FormInput
@@ -133,6 +187,23 @@ const RegisterPage = () => {
             />
             <PasswordStrength password={formik.values.password} />
           </div>
+
+          <FormInput
+            name="confirmPassword"
+            type="password"
+            dir="ltr"
+            autoComplete="new-password"
+            icon={lockIcon}
+            label={t("auth.fields.confirmPassword")}
+            placeholder={t("auth.placeholders.password")}
+            value={formik.values.confirmPassword}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={
+              formik.touched.confirmPassword && formik.errors.confirmPassword
+            }
+            disabled={formik.isSubmitting}
+          />
 
           <div className="field-group">
             <label htmlFor="acceptTerms" className="terms-label">
