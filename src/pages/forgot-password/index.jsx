@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
 import AppTemplate from "../../component/app-template";
@@ -10,6 +9,7 @@ import { AuthCard, AuthForm, StepIndicator } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
+import { errorToaster, successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
 import { getForgotPasswordSchema } from "../../validations/auth";
 
@@ -26,18 +26,18 @@ const ForgotPasswordPage = () => {
     validationSchema,
     onSubmit: async (values, { setSubmitting }) => {
       try {
-        // TODO: integrate forgot password endpoint later (use toast.warning on 429 resend_cooldown)
+        // TODO: integrate forgot password endpoint later (use warningToaster on 429 resend_cooldown)
         await new Promise((resolve) => setTimeout(resolve, 600));
 
-        toast.success(t("auth.forgotPassword.successMessage"), {
-          toastId: "forgot-password-success",
+        successToaster(t("auth.forgotPassword.successMessage"), {
+          id: "forgot-password-success",
         });
         navigate(PathConstants.RESET_PASSWORD, {
           state: { email: values.email.trim() },
         });
       } catch {
-        toast.error(t("auth.errors.generic"), {
-          toastId: "auth-generic-error",
+        errorToaster(t("auth.errors.generic"), {
+          id: "auth-generic-error",
         });
       } finally {
         setSubmitting(false);

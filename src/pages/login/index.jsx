@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import lockIcon from "../../assets/icons/UI/lock.svg";
 import mailIcon from "../../assets/icons/UI/mail.svg";
@@ -13,6 +12,7 @@ import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
 import Toggle from "../../component/common/toggle";
 import { setAuthToken } from "../../helpers/authStorage";
+import { errorToaster, successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
 import { getLoginSchema } from "../../validations/auth";
 import { LoginForm } from "./styles";
@@ -46,13 +46,13 @@ const LoginPage = () => {
           : PathConstants.HOME;
 
         setAuthToken("mock-token", values.rememberMe);
-        toast.success(t("auth.login.successMessage"), {
-          toastId: "login-success",
+        successToaster(t("auth.login.successMessage"), {
+          id: "login-success",
         });
         navigate(redirectTo, { replace: true });
       } catch {
-        toast.error(t("auth.errors.generic"), {
-          toastId: "auth-generic-error",
+        errorToaster(t("auth.errors.generic"), {
+          id: "auth-generic-error",
         });
       } finally {
         setSubmitting(false);

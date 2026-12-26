@@ -1,4 +1,6 @@
-import React from "react";
+import React, { Suspense } from "react";
+import ErrorBoundary from "../component/common/error-boundary";
+import MainLoader from "../component/main-loader";
 import GuestRoute from "./GuestRoute";
 import PathConstants from "./pathConstants";
 import ProtectedRoute from "./ProtectedRoute";
@@ -12,6 +14,7 @@ const ResetPasswordPage = React.lazy(() => import("../pages/reset-password"));
 const ServicesPage = React.lazy(() => import("../pages/services"));
 const ServiceDetailsPage = React.lazy(() => import("../pages/service-details"));
 const ServiceRequestPage = React.lazy(() => import("../pages/service-request"));
+const MyRequestsPage = React.lazy(() => import("../pages/my-requests"));
 
 const routes = [
   {
@@ -25,6 +28,18 @@ const routes = [
     element: (
       <ProtectedRoute>
         <ServiceRequestPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: PathConstants.MY_REQUESTS,
+    element: (
+      <ProtectedRoute>
+        <ErrorBoundary>
+          <Suspense fallback={<MainLoader fullScreen />}>
+            <MyRequestsPage />
+          </Suspense>
+        </ErrorBoundary>
       </ProtectedRoute>
     ),
   },

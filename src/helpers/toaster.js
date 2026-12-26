@@ -1,4 +1,4 @@
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 
 export const successToaster = (message, options = {}) =>
   toast.success(message, options);
@@ -11,3 +11,5 @@ export const warningToaster = (message, options = {}) =>
 
 export const infoToaster = (message, options = {}) =>
   toast.info(message, options);
+
+export const dismissToaster = (id) => toast.dismiss(id);

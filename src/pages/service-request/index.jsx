@@ -1,13 +1,13 @@
 import { useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
 import arrowRightIcon from "../../assets/icons/UI/arrow-right.svg";
 import shieldIcon from "../../assets/icons/UI/shield.svg";
 import AppTemplate from "../../component/app-template";
 import Breadcrumb from "../../component/common/breadcrumb";
 import CustomBtn from "../../component/common/custom-btn";
 import Icon from "../../component/common/icon";
+import AppModal from "../../component/common/modal";
 import {
   RequestActionBar,
   RequestAttachments,
@@ -15,6 +15,7 @@ import {
   SelectedServiceCard,
 } from "../../component/service-request";
 import { SERVICES } from "../../data/services";
+import { errorToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
 import { RequestForm, RequestSection, StatusSection } from "./styles";
 
@@ -38,6 +39,8 @@ const ServiceRequestPage = () => {
   const [details, setDetails] = useState("");
   const [files, setFiles] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const nextFileIdRef = useRef(1);
 
   const service = useMemo(
@@ -115,8 +118,8 @@ const ServiceRequestPage = () => {
 
     const hasInvalidFiles = files.some((item) => item.status === "error");
     if (hasInvalidFiles) {
-      toast.error(t("serviceRequest.errors.removeInvalidFiles"), {
-        toastId: "service-request-invalid-files",
+      errorToaster(t("serviceRequest.errors.removeInvalidFiles"), {
+        id: "service-request-invalid-files",
       });
       return;
     }
@@ -129,16 +132,13 @@ const ServiceRequestPage = () => {
     try {
       // TODO: integrate create service request endpoint (FormData: serviceId, details, files)
       await new Promise((resolve) => setTimeout(resolve, 600));
-
-      // TODO: finalize feedback UX (toast vs modal vs inline) and redirect to PathConstants.MY_REQUESTS once built
-      toast.success(t("serviceRequest.successMessage"), {
-        toastId: "service-request-success",
-      });
-      navigate(PathConstants.SERVICES, { replace: true });
+      setIsSuccessModalOpen(true);
     } catch {
-      toast.error(t("serviceRequest.errors.generic"), {
-        toastId: "service-request-generic-error",
+      errorToaster(t("serviceRequest.errors.generic"), {
+        id: "service-request-generic-error",
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -185,6 +185,30 @@ const ServiceRequestPage = () => {
     (item) => item.status === "ready",
   ).length;
   const hasUploading = files.some((item) => item.status === "uploading");
+  const hasUnsavedChanges = details.trim().length > 0 || files.length > 0;
+
+  const handleCancelClick = () => {
+    if (hasUnsavedChanges) {
+      setIsCancelModalOpen(true);
+      return;
+    }
+    navigate(detailsPath);
+  };
+
+  const handleConfirmCancel = () => {
+    setIsCancelModalOpen(false);
+    navigate(detailsPath);
+  };
+
+  const handleGoToMyRequests = () => {
+    setIsSuccessModalOpen(false);
+    navigate(PathConstants.MY_REQUESTS, { replace: true });
+  };
+
+  const handleGoToServices = () => {
+    setIsSuccessModalOpen(false);
+    navigate(PathConstants.SERVICES, { replace: true });
+  };
 
   return (
     <AppTemplate
@@ -232,12 +256,40 @@ const ServiceRequestPage = () => {
 
         <RequestActionBar
           filesCount={validFilesCount}
-          charsCount={details.length}
           cancelTo={detailsPath}
+          onCancel={handleCancelClick}
           isSubmitting={isSubmitting}
           disabled={hasUploading}
         />
       </RequestForm>
+
+      <AppModal
+        isOpen={isSuccessModalOpen}
+        variant="success"
+        title={t("serviceRequest.successModal.title")}
+        description={t("serviceRequest.successModal.description", {
+          service: service.title[lang],
+        })}
+        confirmLabel={t("serviceRequest.successModal.viewMyRequests")}
+        onConfirm={handleGoToMyRequests}
+        cancelLabel={t("serviceRequest.successModal.backToServices")}
+        onCancel={handleGoToServices}
+        closeOnBackdrop={false}
+        closeOnEsc={false}
+        showCloseButton={false}
+      />
+
+      <AppModal
+        isOpen={isCancelModalOpen}
+        onClose={() => setIsCancelModalOpen(false)}
+        variant="danger"
+        title={t("serviceRequest.cancelModal.title")}
+        description={t("serviceRequest.cancelModal.description")}
+        confirmLabel={t("serviceRequest.cancelModal.confirm")}
+        onConfirm={handleConfirmCancel}
+        cancelLabel={t("serviceRequest.cancelModal.keepEditing")}
+        onCancel={() => setIsCancelModalOpen(false)}
+      />
     </AppTemplate>
   );
 };

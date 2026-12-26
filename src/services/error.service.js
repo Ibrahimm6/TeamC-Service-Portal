@@ -10,6 +10,6 @@ export const handleError = (response, { silentError = false } = {}) => {
   const message = payload?.message || i18n.t("auth.errors.generic");
 
   errorToaster(message, {
-    toastId: `api-error-${errorCode || status || "network"}`,
+    id: `api-error-${errorCode || status || "network"}`,
   });
 };

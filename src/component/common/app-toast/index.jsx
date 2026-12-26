@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import "react-toastify/dist/ReactToastify.css";
+import { Toaster } from "sonner";
 import alertIcon from "../../../assets/icons/UI/alert.svg";
 import checkCircleIcon from "../../../assets/icons/UI/check-circle.svg";
 import infoIcon from "../../../assets/icons/UI/info.svg";
@@ -8,7 +8,7 @@ import xCircleIcon from "../../../assets/icons/UI/x-circle.svg";
 import xIcon from "../../../assets/icons/UI/x.svg";
 import PathConstants from "../../../routes/pathConstants";
 import Icon from "../icon";
-import { StyledToastContainer } from "./styles";
+import { AppToastStyles } from "./styles";
 
 const AUTH_PATHS = new Set([
   PathConstants.LOGIN,
@@ -19,55 +19,35 @@ const AUTH_PATHS = new Set([
 ]);
 
 const TOAST_ICONS = {
-  success: checkCircleIcon,
-  error: xCircleIcon,
-  warning: alertIcon,
-  info: infoIcon,
+  success: <Icon src={checkCircleIcon} size="1.25rem" />,
+  error: <Icon src={xCircleIcon} size="1.25rem" />,
+  warning: <Icon src={alertIcon} size="1.25rem" />,
+  info: <Icon src={infoIcon} size="1.25rem" />,
+  close: <Icon src={xIcon} size="0.9rem" />,
 };
-
-const ToastIcon = ({ type }) => {
-  const src = TOAST_ICONS[type];
-  if (!src) return null;
-  return <Icon src={src} size="1.25rem" />;
-};
-
-const ToastCloseButton = ({ closeToast, label }) => (
-  <button
-    type="button"
-    className="toast-close-btn"
-    aria-label={label}
-    onClick={closeToast}
-  >
-    <Icon src={xIcon} size="0.9rem" />
-  </button>
-);
 
 const AppToast = () => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const { pathname } = useLocation();
   const isArabic = i18n.language?.startsWith("ar");
   const hasHeader = !AUTH_PATHS.has(pathname);
 
   return (
-    <StyledToastContainer
-      $hasHeader={hasHeader}
-      position={isArabic ? "top-left" : "top-right"}
-      rtl={isArabic}
-      autoClose={3500}
-      limit={3}
-      newestOnTop
-      closeOnClick
-      pauseOnHover
-      pauseOnFocusLoss
-      draggable
-      icon={ToastIcon}
-      closeButton={({ closeToast }) => (
-        <ToastCloseButton
-          closeToast={closeToast}
-          label={t("common.closeNotification")}
-        />
-      )}
-    />
+    <>
+      <AppToastStyles $hasHeader={hasHeader} />
+      <Toaster
+        className="app-toaster"
+        position={isArabic ? "top-left" : "top-right"}
+        dir={isArabic ? "rtl" : "ltr"}
+        duration={3500}
+        visibleToasts={3}
+        offset="1.5rem"
+        mobileOffset="1rem"
+        gap={10}
+        closeButton
+        icons={TOAST_ICONS}
+      />
+    </>
   );
 };
 

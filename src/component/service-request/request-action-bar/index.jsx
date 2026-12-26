@@ -11,19 +11,10 @@ const formatFilesSummary = (count, t) => {
   return t("serviceRequest.actionBar.filesCount", { count });
 };
 
-const formatCharsSummary = (count, t) => {
-  if (count === 1) return t("serviceRequest.actionBar.charsOne");
-  if (count === 2) return t("serviceRequest.actionBar.charsTwo");
-  if (count >= 3 && count <= 10) {
-    return t("serviceRequest.actionBar.charsFew", { count });
-  }
-  return t("serviceRequest.actionBar.charsCount", { count });
-};
-
 const RequestActionBar = ({
   filesCount,
-  charsCount,
   cancelTo,
+  onCancel,
   isSubmitting = false,
   disabled = false,
 }) => {
@@ -34,10 +25,7 @@ const RequestActionBar = ({
       <div className="bar-inner">
         <p className="summary">
           <Icon src={infoIcon} className="info-icon" />
-          <span>
-            {formatFilesSummary(filesCount, t)} ·{" "}
-            {formatCharsSummary(charsCount, t)}
-          </span>
+          <span>{formatFilesSummary(filesCount, t)}</span>
         </p>
 
         <div className="actions">
@@ -54,7 +42,12 @@ const RequestActionBar = ({
             </span>
           </CustomBtn>
 
-          <CustomBtn to={cancelTo} variant="ghost" disabled={isSubmitting}>
+          <CustomBtn
+            to={onCancel ? undefined : cancelTo}
+            onClick={onCancel}
+            variant="ghost"
+            disabled={isSubmitting}
+          >
             {t("serviceRequest.actionBar.cancel")}
           </CustomBtn>
         </div>
