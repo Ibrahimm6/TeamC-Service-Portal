@@ -15,7 +15,7 @@ const ServicesPage = React.lazy(() => import("../pages/services"));
 const ServiceDetailsPage = React.lazy(() => import("../pages/service-details"));
 const ServiceRequestPage = React.lazy(() => import("../pages/service-request"));
 const MyRequestsPage = React.lazy(() => import("../pages/my-requests"));
-
+const NotFoundPage = React.lazy(() => import("../pages/not-found"));
 const routes = [
   {
     path: PathConstants.HOME,
@@ -43,6 +43,7 @@ const routes = [
       </ProtectedRoute>
     ),
   },
+  { path: "*", element: <NotFoundPage /> },
 ];
 
 export const authRoutes = [

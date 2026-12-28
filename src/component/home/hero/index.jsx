@@ -1,6 +1,9 @@
 import { useState } from "react";
+import CountUpModule from "react-countup";
+import { useInView } from "react-intersection-observer";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import ellipseGlow from "../../../assets/brand/Ellipse.svg";
 import motifFan from "../../../assets/brand/motif-fan.svg";
 import arrowRightIcon from "../../../assets/icons/UI/arrow-right.svg";
 import searchIcon from "../../../assets/icons/UI/search.svg";
@@ -10,6 +13,7 @@ import Icon from "../../common/icon";
 import {
   ButtonArrow,
   Eyebrow,
+  GlowImage,
   Headline,
   HeadlineAccent,
   HeroContent,
@@ -30,6 +34,8 @@ import {
   StatValue,
   Subtitle,
 } from "./styles";
+
+const CountUp = CountUpModule?.default ?? CountUpModule;
 
 const POPULAR_TAGS = [
   { id: "scholarship", labelKey: "home.hero.popularTags.scholarship" },
@@ -59,10 +65,24 @@ const HERO_STATS = [
   },
 ];
 
+const parseStatValue = (rawValue = "") => {
+  const match = String(rawValue).match(/^(\D*)(\d+)(.*)$/);
+  if (!match) return null;
+  return {
+    prefix: match[1],
+    end: Number(match[2]),
+    suffix: match[3],
+  };
+};
+
 const Hero = () => {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { ref: statsRef, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -78,9 +98,29 @@ const Hero = () => {
     navigate(PathConstants.SERVICES);
   };
 
+  const renderStatValue = (stat) => {
+    const raw = t(stat.valueKey);
+    const parsed = parseStatValue(raw);
+
+    if (!parsed) return raw;
+
+    return inView ? (
+      <CountUp
+        end={parsed.end}
+        duration={1.8}
+        prefix={parsed.prefix}
+        suffix={parsed.suffix}
+        preserveValue
+      />
+    ) : (
+      `${parsed.prefix}0${parsed.suffix}`
+    );
+  };
+
   return (
     <HeroSection>
       <MotifImage src={motifFan} alt="" aria-hidden="true" />
+      <GlowImage src={ellipseGlow} alt="" aria-hidden="true" />
 
       <HeroContent className="container">
         <Eyebrow>{t("home.hero.eyebrow")}</Eyebrow>
@@ -136,14 +176,14 @@ const Hero = () => {
           </PopularList>
         </PopularWrapper>
 
-        <StatsList>
+        <StatsList ref={statsRef}>
           {HERO_STATS.map((stat) => (
             <StatItem key={stat.id}>
               <StatValue>
                 {stat.ltr ? (
-                  <LtrValue>{t(stat.valueKey)}</LtrValue>
+                  <LtrValue>{renderStatValue(stat)}</LtrValue>
                 ) : (
-                  t(stat.valueKey)
+                  renderStatValue(stat)
                 )}
               </StatValue>
               <StatLabel>{t(stat.labelKey)}</StatLabel>
