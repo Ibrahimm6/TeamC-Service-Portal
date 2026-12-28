@@ -140,7 +140,8 @@
       "password": "••••••••"
     },
     "errors": {
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "network": "Couldn't connect to the server. Check your internet connection and try again."
     },
     "login": {
       "pageTitle": "Log in",
@@ -197,7 +198,12 @@
       "descriptionFallback": "Enter your email, verification code, and choose a new password.",
       "passwordHint": "At least 8 characters",
       "submit": "Save password",
-      "successMessage": "Your password has been updated. You can log in now."
+      "successMessage": "Your password has been updated. You can log in now.",
+      "resendAfter": "You can resend in",
+      "resend": "Resend code",
+      "resending": "Sending...",
+      "resendSuccess": "A new password reset code has been sent to your email.",
+      "changeEmail": "Change email"
     },
     "logout": {
       "successMessage": "Logged out successfully."
@@ -441,5 +447,24 @@
       "description": "An error occurred while connecting to the server. Check your internet connection and try again.",
       "retry": "Try again"
     }
+  },
+  "notFound": {
+    "pageTitle": "Page Not Found",
+    "pageDescription": "The requested page or route could not be found on the portal.",
+    "badge": "Route Error · 404",
+    "title": "This route isn't in our records",
+    "description": "The page may have been moved or the link might contain a typo. Search directly for the service you need or return home.",
+    "trackerAria": "Requested link lookup status",
+    "requestedPath": "Requested path",
+    "steps": {
+      "received": "Link received",
+      "checked": "Records checked",
+      "missing": "Not found"
+    },
+    "searchLabel": "Search for a service",
+    "searchPlaceholder": "Search services: scholarship, certificate...",
+    "searchButton": "Search",
+    "backHome": "Back to home",
+    "goBack": "Go back"
   }
 }

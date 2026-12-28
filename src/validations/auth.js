@@ -77,6 +77,9 @@ export const getRegisterSchema = (t) =>
       .required(t("validation.phoneRequired"))
       .test("valid-phone", t("validation.phoneInvalid"), isValidPhone),
     password: getStrongPasswordField(t),
+    confirmPassword: Yup.string()
+      .required(t("validation.confirmPasswordRequired"))
+      .oneOf([Yup.ref("password")], t("validation.passwordsMustMatch")),
     acceptTerms: Yup.boolean().oneOf([true], t("validation.termsRequired")),
   });
 

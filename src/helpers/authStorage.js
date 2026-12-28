@@ -1,11 +1,7 @@
 import { useSyncExternalStore } from "react";
 import environment from "../environment";
 import { getCookie, removeCookie, setCookie } from "./cookies";
-import {
-  getLocalStorage,
-  removeLocalStorage,
-  setLocalStorage,
-} from "./local-storage";
+import { removeLocalStorage, setLocalStorage } from "./local-storage";
 
 export const AUTH_CHANGE_EVENT = "auth-change";
 const ACCESS_KEY = environment.TOKEN_KEY;
@@ -14,6 +10,9 @@ const USER_KEY = environment.USER_KEY;
 const REMEMBER_KEY = "auth_remember";
 const REFRESH_EXPIRES_DAYS = 7;
 
+let cachedUserRaw;
+let cachedUserValue = null;
+
 const notifyAuthChange = () => {
   window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
 };
@@ -21,11 +20,38 @@ const notifyAuthChange = () => {
 const getCookieOptions = (remember) =>
   remember ? { expires: REFRESH_EXPIRES_DAYS } : {};
 
+const readRawUser = () => {
+  try {
+    return localStorage.getItem(USER_KEY);
+  } catch {
+    return null;
+  }
+};
+
 export const getAuthToken = () => getCookie(ACCESS_KEY) || null;
 
 export const getRefreshToken = () => getCookie(REFRESH_KEY) || null;
 
-export const getStoredUser = () => getLocalStorage(USER_KEY);
+export const getStoredUser = () => {
+  const raw = readRawUser();
+  if (raw === cachedUserRaw) {
+    return cachedUserValue;
+  }
+
+  cachedUserRaw = raw;
+  if (raw == null) {
+    cachedUserValue = null;
+    return cachedUserValue;
+  }
+
+  try {
+    cachedUserValue = JSON.parse(raw);
+  } catch {
+    cachedUserValue = null;
+  }
+
+  return cachedUserValue;
+};
 
 export const isAuthenticated = () => Boolean(getAuthToken());
 
@@ -41,6 +67,9 @@ const subscribeAuth = (callback) => {
 
 export const useIsAuthenticated = () =>
   useSyncExternalStore(subscribeAuth, isAuthenticated, () => false);
+
+export const useStoredUser = () =>
+  useSyncExternalStore(subscribeAuth, getStoredUser, () => null);
 
 export const setAuthTokens = ({ access, refresh }, remember = true) => {
   const options = getCookieOptions(remember);
@@ -92,9 +121,3 @@ export const clearAuthSession = () => {
 
   notifyAuthChange();
 };
-
-// Backwards-compatible aliases (keeps mock Login/Header working until wired)
-export const setAuthToken = (token, remember = true) =>
-  setAuthTokens({ access: token }, remember);
-
-export const clearAuthToken = clearAuthSession;

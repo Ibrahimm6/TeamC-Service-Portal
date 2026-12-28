@@ -10,12 +10,32 @@ import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
 import OtpInput from "../../component/common/otp-input";
-import { errorToaster, successToaster } from "../../helpers/toaster";
+import {
+  getApiCooldownSeconds,
+  getApiErrorCode,
+  getApiErrorMessage,
+  mapApiFieldErrors,
+} from "../../helpers/apiErrors";
+import {
+  errorToaster,
+  infoToaster,
+  successToaster,
+  warningToaster,
+} from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
+import {
+  resendVerification,
+  verifyEmail,
+} from "../../services/auth/auth.service";
 import { getVerifyEmailSchema } from "../../validations/auth";
 import { AuthFooterActions, VerifyForm } from "./styles";
 
 const RESEND_COOLDOWN = 60;
+const OTP_ERROR_CODES = new Set([
+  "otp_invalid",
+  "expired_verification_code",
+  "otp_attempts_exceeded",
+]);
 
 const formatTimer = (seconds) => {
   const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
@@ -30,6 +50,7 @@ const VerifyEmailPage = () => {
   const stateEmail = location.state?.email || "";
   const requireEmail = !stateEmail;
 
+  const [alert, setAlert] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(
     stateEmail ? RESEND_COOLDOWN : 0,
   );
@@ -52,17 +73,62 @@ const VerifyEmailPage = () => {
       code: "",
     },
     validationSchema,
-    onSubmit: async (_values, { setSubmitting }) => {
-      try {
-        // TODO: integrate verify email endpoint later (show otp_invalid/expired/locked inline via setFieldError("code", ...))
-        await new Promise((resolve) => setTimeout(resolve, 600));
+    onSubmit: async (values, { setSubmitting, setErrors, setFieldError }) => {
+      setAlert(null);
 
-        successToaster(t("auth.verifyEmail.successMessage"), {
-          id: "verify-email-success",
+      try {
+        const response = await verifyEmail({
+          email: values.email.trim(),
+          code: values.code.trim(),
         });
-        navigate(PathConstants.LOGIN, { replace: true });
-      } catch {
-        errorToaster(t("auth.errors.generic"), {
+
+        if (response.status === 200) {
+          successToaster(
+            response.data?.message || t("auth.verifyEmail.successMessage"),
+            { id: "verify-email-success" },
+          );
+          navigate(PathConstants.LOGIN, { replace: true });
+          return;
+        }
+
+        if (response.isCanceled) return;
+
+        if (response.isNetworkError) {
+          errorToaster(t("auth.errors.network"), { id: "auth-network-error" });
+          return;
+        }
+
+        if (response.status === 400) {
+          const errorCode = getApiErrorCode(response);
+          const { fieldErrors, hasFieldErrors } = mapApiFieldErrors(
+            response,
+            requireEmail ? {} : { email: null },
+          );
+          if (hasFieldErrors) {
+            setErrors(fieldErrors);
+            return;
+          }
+          if (OTP_ERROR_CODES.has(errorCode)) {
+            setFieldError(
+              "code",
+              getApiErrorMessage(response, t("auth.errors.generic")),
+            );
+            return;
+          }
+          setAlert(getApiErrorMessage(response, t("auth.errors.generic")));
+          return;
+        }
+
+        if (response.status === 409) {
+          infoToaster(
+            getApiErrorMessage(response, t("auth.verifyEmail.successMessage")),
+            { id: "verify-email-already-verified" },
+          );
+          navigate(PathConstants.LOGIN, { replace: true });
+          return;
+        }
+
+        errorToaster(getApiErrorMessage(response, t("auth.errors.generic")), {
           id: "auth-generic-error",
         });
       } finally {
@@ -80,17 +146,52 @@ const VerifyEmailPage = () => {
       if (errors.email) return;
     }
 
+    setAlert(null);
     setResendLoading(true);
 
     try {
-      // TODO: integrate resend OTP endpoint later (use warningToaster + sync secondsLeft on 429 resend_cooldown)
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      setSecondsLeft(RESEND_COOLDOWN);
-      successToaster(t("auth.verifyEmail.resendSuccess"), {
-        id: "verify-email-resend-success",
+      const response = await resendVerification({
+        email: formik.values.email.trim(),
       });
-    } catch {
-      errorToaster(t("auth.errors.generic"), {
+
+      if (response.status === 200) {
+        setSecondsLeft(RESEND_COOLDOWN);
+        successToaster(
+          response.data?.message || t("auth.verifyEmail.resendSuccess"),
+          { id: "verify-email-resend-success" },
+        );
+        return;
+      }
+
+      if (response.isCanceled) return;
+
+      if (response.isNetworkError) {
+        errorToaster(t("auth.errors.network"), { id: "auth-network-error" });
+        return;
+      }
+
+      if (response.status === 429) {
+        setSecondsLeft(getApiCooldownSeconds(response, RESEND_COOLDOWN));
+        warningToaster(getApiErrorMessage(response, t("auth.errors.generic")), {
+          id: "verify-email-resend-cooldown",
+        });
+        return;
+      }
+
+      if (response.status === 400) {
+        const { fieldErrors, hasFieldErrors } = mapApiFieldErrors(
+          response,
+          requireEmail ? {} : { email: null },
+        );
+        if (hasFieldErrors) {
+          formik.setErrors(fieldErrors);
+          return;
+        }
+        setAlert(getApiErrorMessage(response, t("auth.errors.generic")));
+        return;
+      }
+
+      errorToaster(getApiErrorMessage(response, t("auth.errors.generic")), {
         id: "auth-generic-error",
       });
     } finally {
@@ -122,6 +223,7 @@ const VerifyEmailPage = () => {
         icon={<img src={mailIcon} alt="" />}
         title={t("auth.verifyEmail.title")}
         description={description}
+        alertMessage={alert}
         footer={
           <AuthFooterActions>
             <button
@@ -174,7 +276,7 @@ const VerifyEmailPage = () => {
             <div className="field-message">
               {codeError && (
                 <p className="field-error centered" role="alert">
-                  {codeError}
+                  <bdi dir="auto">{codeError}</bdi>
                 </p>
               )}
             </div>

@@ -25,6 +25,22 @@ export const MotifImage = styled.img`
   }
 `;
 
+export const GlowImage = styled.img`
+  position: absolute;
+  bottom: -10rem;
+  inset-inline-start: 50%;
+  width: 82rem;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+
+  [dir="rtl"] & {
+    transform: translateX(50%);
+  }
+`;
+
 export const HeroContent = styled.div`
   position: relative;
   z-index: 1;
@@ -83,7 +99,9 @@ export const SearchForm = styled.form`
   background-color: var(--surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:focus-within {
     border-color: var(--focus-border);
@@ -169,7 +187,10 @@ export const PopularTag = styled(Link)`
   font-size: var(--font-size-sm);
   color: var(--ink-200);
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 
   &:hover {
     background-color: color-mix(in srgb, var(--main-color) 16%, transparent);
@@ -180,17 +201,29 @@ export const PopularTag = styled(Link)`
 
 export const StatsList = styled.ul`
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 6rem;
   margin-block-start: 3.75rem;
 `;
 
 export const StatItem = styled.li`
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.375rem;
+  padding-inline: 3.5rem;
+
+  &:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 2.75rem;
+    background-color: color-mix(in srgb, var(--ink-0) 14%, transparent);
+  }
 `;
 
 export const StatValue = styled.span`

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useFormik } from "formik";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -9,13 +9,20 @@ import { AuthCard, AuthForm, StepIndicator } from "../../component/auth";
 import CustomBtn from "../../component/common/custom-btn";
 import FormInput from "../../component/common/form-input";
 import Icon from "../../component/common/icon";
-import { errorToaster, successToaster } from "../../helpers/toaster";
+import { getApiErrorMessage, mapApiFieldErrors } from "../../helpers/apiErrors";
+import {
+  errorToaster,
+  successToaster,
+  warningToaster,
+} from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
+import { forgotPassword } from "../../services/auth/auth.service";
 import { getForgotPasswordSchema } from "../../validations/auth";
 
 const ForgotPasswordPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [alert, setAlert] = useState(null);
 
   const validationSchema = useMemo(() => getForgotPasswordSchema(t), [t]);
 
@@ -24,19 +31,50 @@ const ForgotPasswordPage = () => {
       email: "",
     },
     validationSchema,
-    onSubmit: async (values, { setSubmitting }) => {
-      try {
-        // TODO: integrate forgot password endpoint later (use warningToaster on 429 resend_cooldown)
-        await new Promise((resolve) => setTimeout(resolve, 600));
+    onSubmit: async (values, { setSubmitting, setErrors }) => {
+      setAlert(null);
 
-        successToaster(t("auth.forgotPassword.successMessage"), {
-          id: "forgot-password-success",
-        });
-        navigate(PathConstants.RESET_PASSWORD, {
-          state: { email: values.email.trim() },
-        });
-      } catch {
-        errorToaster(t("auth.errors.generic"), {
+      try {
+        const email = values.email.trim();
+        const response = await forgotPassword({ email });
+
+        if (response.status === 200) {
+          successToaster(
+            response.data?.message || t("auth.forgotPassword.successMessage"),
+            { id: "forgot-password-success" },
+          );
+          navigate(PathConstants.RESET_PASSWORD, {
+            state: { email },
+          });
+          return;
+        }
+
+        if (response.isCanceled) return;
+
+        if (response.isNetworkError) {
+          errorToaster(t("auth.errors.network"), { id: "auth-network-error" });
+          return;
+        }
+
+        if (response.status === 400) {
+          const { fieldErrors, hasFieldErrors } = mapApiFieldErrors(response);
+          if (hasFieldErrors) {
+            setErrors(fieldErrors);
+            return;
+          }
+          setAlert(getApiErrorMessage(response, t("auth.errors.generic")));
+          return;
+        }
+
+        if (response.status === 429) {
+          warningToaster(
+            getApiErrorMessage(response, t("auth.errors.generic")),
+            { id: "forgot-password-cooldown" },
+          );
+          return;
+        }
+
+        errorToaster(getApiErrorMessage(response, t("auth.errors.generic")), {
           id: "auth-generic-error",
         });
       } finally {
@@ -56,6 +94,7 @@ const ForgotPasswordPage = () => {
         topContent={<StepIndicator current={1} total={2} />}
         title={t("auth.forgotPassword.title")}
         description={t("auth.forgotPassword.description")}
+        alertMessage={alert}
         footerText={t("auth.forgotPassword.footerText")}
         footerLinkText={t("auth.forgotPassword.footerLink")}
         footerLinkTo={PathConstants.LOGIN}

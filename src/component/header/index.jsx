@@ -6,13 +6,14 @@ import bellIcon from "../../assets/icons/UI/bell.svg";
 import chevronDownIcon from "../../assets/icons/UI/chevron-down.svg";
 import logoutIcon from "../../assets/icons/UI/logout.svg";
 import userIcon from "../../assets/icons/UI/user.svg";
-import { clearAuthToken, useIsAuthenticated } from "../../helpers/authStorage";
+import { useIsAuthenticated, useStoredUser } from "../../helpers/authStorage";
+import { successToaster } from "../../helpers/toaster";
 import PathConstants from "../../routes/pathConstants";
+import { logout } from "../../services/auth/auth.service";
 import Avatar from "../common/avatar";
 import CustomBtn from "../common/custom-btn";
 import Icon from "../common/icon";
 import TopBar from "../top-bar";
-import { successToaster } from "../../helpers/toaster";
 import {
   ActionsGroup,
   ChevronIcon,
@@ -52,11 +53,20 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const authed = useIsAuthenticated();
+  const storedUser = useStoredUser();
   const [openPath, setOpenPath] = useState(null);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const menuRef = useRef(null);
 
   const isUserMenuOpen = openPath === pathname;
-  const activeUser = user || (authed ? { name: t("nav.profile") } : null);
+  const resolvedUser = user || (authed ? storedUser : null);
+  const activeUser =
+    authed || user
+      ? {
+          name:
+            resolvedUser?.full_name || resolvedUser?.name || t("nav.profile"),
+        }
+      : null;
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -69,13 +79,22 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleLogoutClick = () => {
+  const handleLogoutClick = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
     setOpenPath(null);
-    clearAuthToken();
-    successToaster(t("auth.logout.successMessage"), {
-      id: "logout-success",
-    });
-    onLogout?.();
+
+    try {
+      const response = await logout();
+      const message =
+        response?.status === 200 && response?.data?.message
+          ? response.data.message
+          : t("auth.logout.successMessage");
+      successToaster(message, { id: "logout-success" });
+      onLogout?.();
+    } finally {
+      setIsLoggingOut(false);
+    }
   };
 
   return (
@@ -137,6 +156,7 @@ const Header = ({ user = null, hasUnreadNotifications = false, onLogout }) => {
                       <DropdownLogoutButton
                         type="button"
                         onClick={handleLogoutClick}
+                        disabled={isLoggingOut}
                         role="menuitem"
                       >
                         <Icon src={logoutIcon} />
